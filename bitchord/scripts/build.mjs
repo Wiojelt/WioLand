@@ -36,7 +36,7 @@ const manifest = {
   title: '⚡ Wiochord Lossless ⚡',
   displayName: '⚡ Wiochord Lossless ⚡',
   description: 'Multi-catalog lossless and Hi-Res music modules with automatic failover',
-  version: '1.3.0',
+  version: '1.4.0',
   logo: logoUrl,
   icon: logoUrl,
   checkValidLossless: 0,

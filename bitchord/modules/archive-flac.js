@@ -40,8 +40,9 @@ function parseMonoTrack(t) {
   }
   var dur = Number(t.duration) || 0;
   if (dur > 10000) dur = Math.round(dur / 1000);
+  var rawId = String(t.id == null ? t.trackId : t.id);
   return {
-    id: 'mono::' + encodeURIComponent(String(t.id == null ? t.trackId : t.id)),
+    id: 'mono_' + encodeURIComponent(rawId),
     title: String(t.title || t.name || ''),
     artist: String(artist || ''),
     album: String(album),
@@ -56,7 +57,7 @@ function parsePencariTrack(t) {
   var dur = Number(t.duration) || 0;
   if (dur > 10000) dur = Math.round(dur / 1000);
   return {
-    id: 'pm::' + encodeURIComponent(String(t.id)),
+    id: 'pm_' + encodeURIComponent(String(t.id)),
     title: String(t.title || ''),
     artist: String(t.artist || ''),
     album: String(t.album || ''),
@@ -72,7 +73,7 @@ function parseArchiveTrack(doc, flacFile) {
   if (flacFile && flacFile.length) {
     dur = Math.round(parseFloat(flacFile.length) || 0);
   }
-  var id = 'ia::' + encodeURIComponent(doc.identifier) + (flacFile ? '::' + encodeURIComponent(flacFile.name) : '');
+  var id = 'ia_' + encodeURIComponent(doc.identifier) + (flacFile ? '___' + encodeURIComponent(flacFile.name) : '');
   return {
     id: id,
     title: String((flacFile && flacFile.title) || doc.title || ''),
@@ -136,24 +137,19 @@ async function searchTracks(text, limit, context) {
   var searchLimit = Math.max(1, Math.min(30, limit || 15));
   try {
     if (config.type === 'wiochord-lossless') {
-      var monoPromise = fetchMonochrome(text, searchLimit);
-      var pmPromise = fetchPencari(text, searchLimit);
-      var results = await Promise.all([monoPromise, pmPromise]);
-      var mTracks = results[0] || [];
-      var pTracks = results[1] || [];
-
-      // Interleave results so both catalogues provide candidates to TrackMatcher
-      var combined = [];
-      var maxLen = Math.max(mTracks.length, pTracks.length);
-      for (var i = 0; i < maxLen; i++) {
-        if (i < mTracks.length) combined.push(mTracks[i]);
-        if (i < pTracks.length) combined.push(pTracks[i]);
-      }
-      if (combined.length > 0) {
-        return { tracks: combined.slice(0, searchLimit), total: combined.length };
+      // 1. Primary: Direct Tidal FLAC via Monochrome
+      var mTracks = await fetchMonochrome(text, searchLimit);
+      if (mTracks && mTracks.length > 0) {
+        return { tracks: mTracks, total: mTracks.length };
       }
 
-      // Fallback to Archive if both are empty
+      // 2. Secondary Failover: PencariMusic 24-bit Hi-Res
+      var pTracks = await fetchPencari(text, searchLimit);
+      if (pTracks && pTracks.length > 0) {
+        return { tracks: pTracks, total: pTracks.length };
+      }
+
+      // 3. Tertiary Fallback: Internet Archive FLAC
       var iaTracks = await fetchArchive(text, searchLimit);
       return { tracks: iaTracks, total: iaTracks.length };
     } else if (config.type === 'monochrome') {
@@ -181,8 +177,8 @@ async function searchTracks(text, limit, context) {
 async function getTrackStreamUrl(id, quality, context) {
   try {
     var rawId = decodeURIComponent(String(id));
-    if (rawId.indexOf('pm::') === 0) {
-      var cleanPmId = rawId.replace(/^pm::/, '');
+    if (rawId.indexOf('pm_') === 0 || rawId.indexOf('pm::') === 0) {
+      var cleanPmId = rawId.replace(/^(pm_|pm::)/, '');
       var pmRes = await json(PENCARI_BASE + '/stream/' + encodeURIComponent(cleanPmId), null, 8000);
       if (pmRes && pmRes.url) {
         return {
@@ -197,10 +193,12 @@ async function getTrackStreamUrl(id, quality, context) {
           }
         };
       }
-    } else if (rawId.indexOf('ia::') === 0) {
-      var parts = rawId.split('::');
-      var iaId = parts[1];
-      var fileName = parts[2];
+    } else if (rawId.indexOf('ia_') === 0 || rawId.indexOf('ia::') === 0) {
+      var clean = rawId.replace(/^(ia_|ia::)/, '');
+      var sep = clean.indexOf('___') >= 0 ? '___' : '::';
+      var parts = clean.split(sep);
+      var iaId = parts[0];
+      var fileName = parts[1];
       if (!fileName) {
         var mRes = await json('https://archive.org/metadata/' + encodeURIComponent(iaId), null, 8000);
         var files = (mRes && mRes.files) || [];
@@ -222,8 +220,8 @@ async function getTrackStreamUrl(id, quality, context) {
       }
     }
 
-    // Default to Monochrome
-    var cleanMonoId = rawId.replace(/^[a-zA-Z0-9_-]+::/, '');
+    // Default to Monochrome (Direct Tidal FLAC)
+    var cleanMonoId = rawId.replace(/^(mono_|mono::|pm_|pm::|ia_|ia::)/, '').replace(/^[a-zA-Z0-9_-]+::/, '');
     return {
       streamUrl: MONO_BASE + '/track/' + encodeURIComponent(cleanMonoId),
       track: {
@@ -236,7 +234,7 @@ async function getTrackStreamUrl(id, quality, context) {
       }
     };
   } catch (_) {
-    var fallbackId = decodeURIComponent(String(id)).replace(/^[a-zA-Z0-9_-]+::/, '');
+    var fallbackId = decodeURIComponent(String(id)).replace(/^(mono_|mono::|pm_|pm::|ia_|ia::)/, '').replace(/^[a-zA-Z0-9_-]+::/, '');
     return {
       streamUrl: MONO_BASE + '/track/' + encodeURIComponent(fallbackId),
       track: {
