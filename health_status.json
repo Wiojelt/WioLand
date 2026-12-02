@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796121411,
+  "timestamp": 1796200921,
   "repos": [
     {
       "name": "WioSinema",
@@ -36,11 +36,10 @@
     {
       "name": "WioCinema",
       "total": 14,
-      "healthy": 12,
-      "mismatches": 2,
+      "healthy": 13,
+      "mismatches": 1,
       "errors": [
-        "0 WioCinema: Hash/Boyut farkı (Katalog: 2502910B / Gerçek: 2502887B)",
-        "BingeBang: Hash/Boyut farkı (Katalog: 125514B / Gerçek: 131397B)"
+        "0 WioCinema: Hash/Boyut farkı (Katalog: 2502887B / Gerçek: 2506949B)"
       ],
       "icon_status": "Aktif (200)"
     },
@@ -54,8 +53,8 @@
     },
     {
       "name": "TurkSinema",
-      "total": 124,
-      "healthy": 124,
+      "total": 118,
+      "healthy": 118,
       "mismatches": 0,
       "errors": [],
       "icon_status": "Aktif (200)"
