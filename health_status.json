@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796200921,
+  "timestamp": 1796296436,
   "repos": [
     {
       "name": "WioSinema",
@@ -12,9 +12,11 @@
     {
       "name": "WioAnime",
       "total": 10,
-      "healthy": 10,
-      "mismatches": 0,
-      "errors": [],
+      "healthy": 9,
+      "mismatches": 1,
+      "errors": [
+        "AniArşiv: Hash/Boyut farkı (Katalog: 110540B / Gerçek: 115289B)"
+      ],
       "icon_status": "Aktif (200)"
     },
     {
@@ -36,10 +38,19 @@
     {
       "name": "WioCinema",
       "total": 14,
-      "healthy": 13,
-      "mismatches": 1,
+      "healthy": 4,
+      "mismatches": 10,
       "errors": [
-        "0 WioCinema: Hash/Boyut farkı (Katalog: 2502887B / Gerçek: 2506949B)"
+        "0 WioCinema: Hash/Boyut farkı (Katalog: 2502887B / Gerçek: 2506949B)",
+        "CineCat: Hash/Boyut farkı (Katalog: 824613B / Gerçek: 829817B)",
+        "CineSimkl: Hash/Boyut farkı (Katalog: 823999B / Gerçek: 829282B)",
+        "ClipBox: Hash/Boyut farkı (Katalog: 830858B / Gerçek: 835670B)",
+        "FlixNetwork: Hash/Boyut farkı (Katalog: 113019B / Gerçek: 117673B)",
+        "Mapple: Hash/Boyut farkı (Katalog: 135189B / Gerçek: 140476B)",
+        "RareFilmm: Hash/Boyut farkı (Katalog: 113835B / Gerçek: 118390B)",
+        "Velarium: Hash/Boyut farkı (Katalog: 141314B / Gerçek: 146431B)",
+        "LightFlix: Hash/Boyut farkı (Katalog: 141318B / Gerçek: 146398B)",
+        "7Reels: Hash/Boyut farkı (Katalog: 133311B / Gerçek: 138286B)"
       ],
       "icon_status": "Aktif (200)"
     },
@@ -192,10 +203,10 @@
     {
       "key": "intersportv",
       "url": "https://intersportv1.live/",
-      "status_code": 200,
-      "state": "Sağlıklı",
-      "detail": "Kanal/Yayın erişimi aktif",
-      "cf_challenge": false
+      "status_code": 403,
+      "state": "Korumada (Turnstile 403)",
+      "detail": "Cloudflare Challenge Devrede — İstemci doğrudan bağlanamaz",
+      "cf_challenge": true
     },
     {
       "key": "beyazelma",
