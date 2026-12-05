@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796490024,
+  "timestamp": 1796512047,
   "repos": [
     {
       "name": "WioSinema",
@@ -12,11 +12,9 @@
     {
       "name": "WioAnime",
       "total": 10,
-      "healthy": 9,
-      "mismatches": 1,
-      "errors": [
-        "AniArşiv: Hash/Boyut farkı (Katalog: 110540B / Gerçek: 115289B)"
-      ],
+      "healthy": 10,
+      "mismatches": 0,
+      "errors": [],
       "icon_status": "Aktif (200)"
     },
     {
@@ -130,7 +128,7 @@
     },
     {
       "key": "papazsports",
-      "url": "https://www.papazsports1031.pro/",
+      "url": "https://www.papazsports1037.pro/",
       "status_code": 403,
       "state": "Korumada (Turnstile 403)",
       "detail": "Cloudflare Challenge Devrede — İstemci doğrudan bağlanamaz",
@@ -138,7 +136,7 @@
     },
     {
       "key": "ardaspor",
-      "url": "https://ardaspor.live/",
+      "url": "https://ardaspor43.top/",
       "status_code": 200,
       "state": "Sağlıklı",
       "detail": "Kanal/Yayın erişimi aktif",
@@ -146,7 +144,7 @@
     },
     {
       "key": "mahsunsports",
-      "url": "https://mahsunsports.xyz/",
+      "url": "https://mahsunsports64.xyz/",
       "status_code": 200,
       "state": "Sağlıklı",
       "detail": "Kanal/Yayın erişimi aktif",
@@ -170,7 +168,7 @@
     },
     {
       "key": "taraftarium24",
-      "url": "https://taraftarium24.io/",
+      "url": "https://taraftarium1093.xyz/",
       "status_code": 200,
       "state": "Sağlıklı",
       "detail": "Kanal/Yayın erişimi aktif",
@@ -194,7 +192,7 @@
     },
     {
       "key": "zbahistv",
-      "url": "https://101baywintv.live/",
+      "url": "https://zbahistv67.com/",
       "status_code": 200,
       "state": "Sağlıklı",
       "detail": "Kanal/Yayın erişimi aktif",
@@ -226,11 +224,27 @@
     },
     {
       "key": "atomspor",
-      "url": "https://www.atomsportv520.top/",
+      "url": "https://www.atomsportv522.top/",
       "status_code": 200,
       "state": "Sağlıklı",
       "detail": "Kanal/Yayın erişimi aktif",
       "cf_challenge": false
+    },
+    {
+      "key": "jestyayin",
+      "url": "https://www.jestyayin983.com/",
+      "status_code": 200,
+      "state": "Sağlıklı",
+      "detail": "Kanal/Yayın erişimi aktif",
+      "cf_challenge": false
+    },
+    {
+      "key": "trgoals",
+      "url": "https://www.trgoals184.top/",
+      "status_code": 403,
+      "state": "Korumada (Turnstile 403)",
+      "detail": "Cloudflare Challenge Devrede — İstemci doğrudan bağlanamaz",
+      "cf_challenge": true
     }
   ],
   "workers": [
