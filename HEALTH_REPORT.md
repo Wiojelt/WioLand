@@ -1,6 +1,6 @@
 # 🛡️ MegaWio Saatlik Sağlık & Bütünlük Raporu
 
-**Son Güncelleme:** `07.12.2026 07:40:49 (TSİ)`  
+**Son Güncelleme:** `07.12.2026 21:40:38 (TSİ)`  
 **Genel Sağlık Durumu:** ![Durum: Düzeltme Gerekli](https://img.shields.io/badge/Durum-D%C3%BCzeltme_Gerekli-red)  
 **Toplam Eklenti:** `277` | **Sağlıklı:** `267` | **Uyuşmazlık:** `10`
 
@@ -30,7 +30,7 @@
 | **betmatiktv** | `https://betmatiktv156.com/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **ntvs** | `https://www.ntvs.cx/matches/raptor/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **daddylive** | `https://thedaddy.li/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
-| **streameast** | `https://v2.gostreameast.is/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
+| **streameast** | `https://v2.gostreameast.is/` | 🟡 Ulaşılamıyor | DNS / Bağlantı zaman aşımı |
 | **papazsports** | `https://www.papazsports1037.pro/` | 🔴 Korumada (Turnstile 403) | Cloudflare Challenge Devrede — İstemci doğrudan bağlanamaz |
 | **ardaspor** | `https://ardaspor43.top/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **mahsunsports** | `https://mahsunsports64.xyz/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
