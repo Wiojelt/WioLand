@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796679638,
+  "timestamp": 1796715134,
   "repos": [
     {
       "name": "WioSinema",
@@ -121,9 +121,9 @@
     {
       "key": "streameast",
       "url": "https://v2.gostreameast.is/",
-      "status_code": 0,
-      "state": "Ulaşılamıyor",
-      "detail": "DNS / Bağlantı zaman aşımı",
+      "status_code": 200,
+      "state": "Sağlıklı",
+      "detail": "Kanal/Yayın erişimi aktif",
       "cf_challenge": false
     },
     {
