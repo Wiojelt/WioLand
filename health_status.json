@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796794186,
+  "timestamp": 1796848281,
   "repos": [
     {
       "name": "WioSinema",
@@ -184,10 +184,10 @@
     },
     {
       "key": "mackeyfi",
-      "url": "https://www.mackeyfi605.sbs/",
-      "status_code": 0,
-      "state": "Ulaşılamıyor",
-      "detail": "DNS / Bağlantı zaman aşımı",
+      "url": "https://www.canlimaclar615.sbs/",
+      "status_code": 200,
+      "state": "Sağlıklı",
+      "detail": "Kanal/Yayın erişimi aktif",
       "cf_challenge": false
     },
     {
