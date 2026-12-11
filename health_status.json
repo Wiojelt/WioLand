@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796958823,
+  "timestamp": 1797021680,
   "repos": [
     {
       "name": "WioSinema",
@@ -217,9 +217,9 @@
     {
       "key": "kralsportshd",
       "url": "https://kralsportshd.com/giris2/",
-      "status_code": 200,
-      "state": "Sağlıklı",
-      "detail": "Kanal/Yayın erişimi aktif",
+      "status_code": 0,
+      "state": "Ulaşılamıyor",
+      "detail": "DNS / Bağlantı zaman aşımı",
       "cf_challenge": false
     },
     {
