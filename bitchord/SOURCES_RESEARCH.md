@@ -1,0 +1,24 @@
+# BitChord Audio Sources Research (2026-12-13)
+
+Primary-source audit of `fmhy.net/audio`, `monochrome-music/monochrome`, `mornyeapp/Mornye`, and `web-scrobbler/web-scrobbler` for BitChord QuickJS modules.
+
+## 1. Upstream Repository Findings
+
+| Repository / Directory | Primary Source Evidence | Status for BitChord QuickJS Modules |
+| --- | --- | --- |
+| [`monochrome-music/monochrome`](https://github.com/monochrome-music/monochrome) | [`js/tracks-api.js`](https://github.com/monochrome-music/monochrome/blob/main/js/tracks-api.js) migrated to `https://apiv2.monochrome.st/default`; [`js/playback-session.js`](https://github.com/monochrome-music/monochrome/blob/main/js/playback-session.js) enforces Cloudflare Turnstile (`?s=` session token) across `tracks.monochrome.st`, `apiv2.monochrome.st`, `apiv2n2.monochrome.st`, `search-api.monochrome.st`, `senl.monochrome.st`. | **Blocked (HTTP 401 on stream):** Search still returns HTTP 200, but `/track/:id` returns HTTP 401 without an interactive browser Turnstile session. Removed from `wiochord-lossless` primary slot to prevent silent YouTube fallback. |
+| [`mornyeapp/Mornye`](https://github.com/mornyeapp/Mornye) | [`lib/constants/music_services.dart`](https://github.com/mornyeapp/Mornye/blob/main/lib/constants/music_services.dart) defines `spotify`, `deezer`, `tidal`, `qobuz`, `amazon`, and `local` provider slots for its Flutter + Rust personal library / extension host. | **Not a public stream host:** Client/library utility; does not expose unauthenticated public FLAC endpoints. |
+| [`web-scrobbler/web-scrobbler`](https://github.com/web-scrobbler/web-scrobbler) | [`src/core/connectors.ts`](https://github.com/web-scrobbler/web-scrobbler/blob/master/src/core/connectors.ts) (382 connectors) lists open/public platforms: **Audius**, **HearThis.at**, **Internet Archive**, **Relisten.net**, **Mirlo**, **Jamendo**, **Radio Paradise**, **Bandcamp**, **Funkwhale**, **Navidrome**. | **Actionable open APIs found:** Audius (`api.audius.co/v1`), HearThis.at (`api-v2.hearthis.at`), Relisten (`api.relisten.net`), Internet Archive (`archive.org`). |
+| [`fmhy.net/audio`](https://fmhy.net/audio) ([`fmhy/edit/docs/audio.md`](https://github.com/fmhy/edit/blob/main/docs/audio.md)) | Lists open archives and royalty-free / public-domain catalogs: **Internet Archive**, **Musopen** (FLACs hosted on Wikimedia Commons & Archive), **Free Music Archive**, **Bandcamp Free**, **Phish.in**, **Funkwhale**, **UCSB Cylinders**. | **Actionable open FLAC catalogs found:** Wikimedia Commons FLAC (`commons.wikimedia.org/w/api.php`) and Internet Archive FLAC (`archive.org`). Commercial/DRM rippers excluded. |
+
+## 2. Live HTTP & Byte-Level Verification (2026-12-13)
+
+| Source | Endpoint Tested | Search | Stream / Bytes | Included in v1.5.0 |
+| --- | --- | --- | --- | --- |
+| **PencariMusic Hi-Res** | `stream.pencarimovie.com/.../music` | HTTP 200 (~1.9s) | HTTP 200 (`audio/x-flac`, 2964 kbps, 98 MB); occasional transient busy resolved via 1.2s retry | Yes (`pencarimusic` + `wiochord-lossless` #1) |
+| **Wikimedia Commons FLAC** | `commons.wikimedia.org/w/api.php` | HTTP 200 (~500ms) | HTTP 206 (`audio/x-flac`, 94.7 MB, magic `fLaC`) | Yes (`wikimedia-flac` + `wiochord-lossless` #2) |
+| **Internet Archive FLAC** | `archive.org/advancedsearch.php` | HTTP 200 (~1.6s) | Direct `.flac` download via `/metadata/` + `/download/` | Yes (`archive-flac` + `wiochord-lossless` #3) |
+| **Audius Open 320** | `api.audius.co/v1/tracks/search` | HTTP 200 (~1.2s) | HTTP 206 (`audio/mpeg`, 320 kbps, magic `ID3`) | Yes (`audius-open` + `wiochord-lossless` #4) |
+| **Monochrome (`tracks.monochrome.st`)** | `/track/155102871061270528` | HTTP 200 | **HTTP 401** (Cloudflare Turnstile required) | Removed from primary |
+| **Jamendo** | `api.jamendo.com/v3.0/tracks/` | HTTP 200 (`code: 5`) | Requires registered `client_id` | No |
+| **Mirlo** | `api.mirlo.space/v1/tracks` | HTTP 200 | Preview-only (`isPreview: true`) unless purchased | No |

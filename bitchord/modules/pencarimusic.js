@@ -15,7 +15,9 @@ function query(path, values) {
   return path + (path.indexOf('?') < 0 ? '?' : '&') + pairs.join('&');
 }
 
-var UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36';
+var UA = 'WioLand-BitChord/1.5 (https://github.com/Wiojelt/WioLand)';
+var PENCARI_BASE = 'https://stream.pencarimovie.com/66ff097863dedb7ccd8401d5ffe616f3/music';
+var AUDIUS_BASE = 'https://api.audius.co/v1';
 
 async function json(url, headers, timeoutMs) {
   var h = { 'Accept': 'application/json', 'User-Agent': UA };
@@ -29,28 +31,11 @@ async function json(url, headers, timeoutMs) {
   return await response.json();
 }
 
-function parseMonoTrack(t) {
-  var artist = t.artistNames ? (Array.isArray(t.artistNames) ? t.artistNames.join(', ') : String(t.artistNames)) : t.artist;
-  if (artist && typeof artist === 'object') artist = artist.name;
-  if (!artist && t.artists) artist = t.artists.map(function (a) { return a.name; }).join(', ');
-  var album = t.albumTitle || t.releaseTitle || (t.album && typeof t.album === 'object' ? t.album.title : t.album) || '';
-  var image = t.artwork || t.artworkURL || t.albumArtworkURL;
-  if (!image && t.album && t.album.cover) {
-    image = 'https://resources.tidal.com/images/' + t.album.cover.replace(/-/g, '/') + '/640x640.jpg';
-  }
-  var dur = Number(t.duration) || 0;
-  if (dur > 10000) dur = Math.round(dur / 1000);
-  var rawId = String(t.id == null ? t.trackId : t.id);
-  return {
-    id: 'mono_' + encodeURIComponent(rawId),
-    title: String(t.title || t.name || ''),
-    artist: String(artist || ''),
-    album: String(album),
-    albumCover: image || null,
-    duration: Math.max(0, Math.round(dur)),
-    audioQuality: String(t.audioQuality || 'LOSSLESS'),
-    format: 'flac'
-  };
+function sleep(ms) {
+  return new Promise(function (resolve) {
+    if (typeof setTimeout === 'function') setTimeout(resolve, ms);
+    else resolve();
+  });
 }
 
 function parsePencariTrack(t) {
@@ -65,6 +50,34 @@ function parsePencariTrack(t) {
     duration: Math.max(0, Math.round(dur)),
     audioQuality: String(t.audioQuality || 'LOSSLESS'),
     format: String(t.format || 'flac')
+  };
+}
+
+function parseWikimediaPage(p) {
+  var info = p && p.imageinfo && p.imageinfo[0];
+  if (!info || !info.url) return null;
+  var cleanName = String(p.title || '')
+    .replace(/^File:/i, '')
+    .replace(/\.flac$/i, '')
+    .replace(/_/g, ' ')
+    .trim();
+  var artist = 'Wikimedia Commons';
+  var title = cleanName;
+  var dashIdx = cleanName.indexOf(' - ');
+  if (dashIdx > 0) {
+    artist = cleanName.slice(0, dashIdx).trim();
+    title = cleanName.slice(dashIdx + 3).trim();
+  }
+  var dur = Math.max(0, Math.round(Number(info.duration) || 0));
+  return {
+    id: 'wm_' + encodeURIComponent(String(p.pageid)),
+    title: title || cleanName,
+    artist: artist,
+    album: 'Wikimedia Commons FLAC',
+    albumCover: null,
+    duration: dur,
+    audioQuality: 'LOSSLESS',
+    format: 'flac'
   };
 }
 
@@ -86,33 +99,56 @@ function parseArchiveTrack(doc, flacFile) {
   };
 }
 
-var MONO_BASE = 'https://tracks.monochrome.st';
-var PENCARI_BASE = 'https://stream.pencarimovie.com/66ff097863dedb7ccd8401d5ffe616f3/music';
-
-async function fetchMonochrome(text, limit) {
-  try {
-    var searchLimit = Math.max(1, Math.min(30, limit || 15));
-    var res = await json(query(MONO_BASE + '/search/tracks', { q: text, limit: searchLimit }), null, 6000);
-    var rows = (res.data && res.data.tracks) || res.tracks || [];
-    if (Array.isArray(rows) && rows.length > 0) {
-      return rows.filter(function (t) {
-        return t && (t.id != null || t.trackId != null) && (t.title || t.name) && t.playable !== false;
-      }).slice(0, searchLimit).map(parseMonoTrack);
-    }
-  } catch (_) {}
-  return [];
+function parseAudiusTrack(t) {
+  var artwork = (t.artwork && (t.artwork['480x480'] || t.artwork['150x150'] || t.artwork['1000x1000'])) || null;
+  var dur = Math.max(0, Math.round(Number(t.duration) || 0));
+  return {
+    id: 'aud_' + encodeURIComponent(String(t.id)),
+    title: String(t.title || ''),
+    artist: String((t.user && t.user.name) || ''),
+    album: String(t.genre || ''),
+    albumCover: artwork,
+    duration: dur,
+    audioQuality: 'HIGH',
+    format: 'mp3'
+  };
 }
 
 async function fetchPencari(text, limit) {
   try {
     var searchLimit = Math.max(1, Math.min(30, limit || 15));
-    var res = await json(query(PENCARI_BASE + '/search', { q: text }), null, 6000);
+    var res = await json(query(PENCARI_BASE + '/search', { q: text }), null, 7000);
     var rows = res.tracks || [];
     if (Array.isArray(rows) && rows.length > 0) {
       return rows.filter(function (t) {
         return t && t.id && t.title;
       }).slice(0, searchLimit).map(parsePencariTrack);
     }
+  } catch (_) {}
+  return [];
+}
+
+async function fetchWikimedia(text, limit) {
+  try {
+    var searchLimit = Math.max(1, Math.min(15, limit || 10));
+    var wUrl = query('https://commons.wikimedia.org/w/api.php', {
+      action: 'query',
+      generator: 'search',
+      gsrsearch: 'filetype:audio flac ' + text,
+      gsrnamespace: 6,
+      prop: 'imageinfo',
+      iiprop: 'url|size|mime',
+      format: 'json',
+      gsrlimit: searchLimit
+    });
+    var res = await json(wUrl, null, 7000);
+    var pages = (res && res.query && res.query.pages) || {};
+    var tracks = [];
+    Object.keys(pages).forEach(function (k) {
+      var parsed = parseWikimediaPage(pages[k]);
+      if (parsed) tracks.push(parsed);
+    });
+    return tracks.slice(0, searchLimit);
   } catch (_) {}
   return [];
 }
@@ -133,119 +169,172 @@ async function fetchArchive(text, limit) {
   return [];
 }
 
+async function fetchAudius(text, limit) {
+  try {
+    var searchLimit = Math.max(1, Math.min(20, limit || 10));
+    var aUrl = query(AUDIUS_BASE + '/tracks/search', { query: text, app_name: 'Wiochord' });
+    var res = await json(aUrl, null, 7000);
+    var rows = (res && res.data) || [];
+    if (Array.isArray(rows) && rows.length > 0) {
+      return rows.filter(function (t) {
+        return t && t.id && t.title && t.is_streamable !== false;
+      }).slice(0, searchLimit).map(parseAudiusTrack);
+    }
+  } catch (_) {}
+  return [];
+}
+
 async function searchTracks(text, limit, context) {
   var searchLimit = Math.max(1, Math.min(30, limit || 15));
   try {
     if (config.type === 'wiochord-lossless') {
-      // 1. Primary: Direct Tidal FLAC via Monochrome
-      var mTracks = await fetchMonochrome(text, searchLimit);
-      if (mTracks && mTracks.length > 0) {
-        return { tracks: mTracks, total: mTracks.length };
-      }
-
-      // 2. Secondary Failover: PencariMusic 24-bit Hi-Res
+      // 1. Primary: PencariMusic Hi-Res 24-bit FLAC
       var pTracks = await fetchPencari(text, searchLimit);
       if (pTracks && pTracks.length > 0) {
         return { tracks: pTracks, total: pTracks.length };
       }
 
-      // 3. Tertiary Fallback: Internet Archive FLAC
+      // 2. Secondary: Wikimedia Commons FLAC
+      var wTracks = await fetchWikimedia(text, searchLimit);
+      if (wTracks && wTracks.length > 0) {
+        return { tracks: wTracks, total: wTracks.length };
+      }
+
+      // 3. Tertiary: Internet Archive FLAC
       var iaTracks = await fetchArchive(text, searchLimit);
-      return { tracks: iaTracks, total: iaTracks.length };
-    } else if (config.type === 'monochrome') {
-      var mTracks = await fetchMonochrome(text, searchLimit);
-      if (mTracks.length > 0) return { tracks: mTracks, total: mTracks.length };
-      var pTracks = await fetchPencari(text, searchLimit);
-      return { tracks: pTracks, total: pTracks.length };
+      if (iaTracks && iaTracks.length > 0) {
+        return { tracks: iaTracks, total: iaTracks.length };
+      }
+
+      // 4. Open 320kbps fallback: Audius
+      var audTracks = await fetchAudius(text, searchLimit);
+      return { tracks: audTracks, total: audTracks.length };
     } else if (config.type === 'pencarimusic') {
       var pTracks = await fetchPencari(text, searchLimit);
-      if (pTracks.length > 0) return { tracks: pTracks, total: pTracks.length };
-      var mTracks = await fetchMonochrome(text, searchLimit);
-      return { tracks: mTracks, total: mTracks.length };
+      return { tracks: pTracks, total: pTracks.length };
+    } else if (config.type === 'wikimedia') {
+      var wTracks = await fetchWikimedia(text, searchLimit);
+      return { tracks: wTracks, total: wTracks.length };
     } else if (config.type === 'archive') {
       var iaTracks = await fetchArchive(text, searchLimit);
       return { tracks: iaTracks, total: iaTracks.length };
-    } else {
-      var mTracks = await fetchMonochrome(text, searchLimit);
-      return { tracks: mTracks, total: mTracks.length };
+    } else if (config.type === 'audius') {
+      var audTracks = await fetchAudius(text, searchLimit);
+      return { tracks: audTracks, total: audTracks.length };
     }
+    return { tracks: [], total: 0 };
   } catch (_) {
     return { tracks: [], total: 0 };
   }
+}
+
+async function resolvePencariStream(cleanPmId, originalId) {
+  var url = PENCARI_BASE + '/stream/' + encodeURIComponent(cleanPmId);
+  for (var attempt = 0; attempt < 2; attempt++) {
+    try {
+      var pmRes = await json(url, null, 8000);
+      if (pmRes && pmRes.url) {
+        var meta = {
+          id: String(originalId),
+          audioQuality: String(pmRes.audioQuality || 'LOSSLESS'),
+          mimeType: (pmRes.mimeType === 'audio/x-flac' ? 'audio/flac' : pmRes.mimeType) || 'audio/flac',
+          bitDepth: Number(pmRes.bitDepth) || 24,
+          sampleRate: Number(pmRes.sampleRate) || 96000,
+          audioModes: ['STEREO']
+        };
+        if (Number(pmRes.bitrate) > 0) meta.bitrate = Math.round(Number(pmRes.bitrate));
+        return { streamUrl: pmRes.url, track: meta };
+      }
+    } catch (_) {}
+    if (attempt === 0) await sleep(1200);
+  }
+  return { streamUrl: null };
+}
+
+async function resolveWikimediaStream(pageId, originalId) {
+  var wUrl = query('https://commons.wikimedia.org/w/api.php', {
+    action: 'query',
+    pageids: pageId,
+    prop: 'imageinfo',
+    iiprop: 'url|size|mime',
+    format: 'json'
+  });
+  var res = await json(wUrl, null, 8000);
+  var page = res && res.query && res.query.pages && res.query.pages[String(pageId)];
+  var info = page && page.imageinfo && page.imageinfo[0];
+  if (info && info.url) {
+    return {
+      streamUrl: info.url,
+      track: {
+        id: String(originalId),
+        audioQuality: 'LOSSLESS',
+        mimeType: 'audio/flac',
+        bitDepth: 16,
+        sampleRate: 44100,
+        audioModes: ['STEREO']
+      }
+    };
+  }
+  return { streamUrl: null };
+}
+
+async function resolveArchiveStream(clean, originalId) {
+  var sep = clean.indexOf('___') >= 0 ? '___' : '::';
+  var parts = clean.split(sep);
+  var iaId = parts[0];
+  var fileName = parts[1];
+  if (!fileName) {
+    var mRes = await json('https://archive.org/metadata/' + encodeURIComponent(iaId), null, 8000);
+    var files = (mRes && mRes.files) || [];
+    var flac = files.find(function (f) {
+      return (f.format === 'Flac' || (f.name && f.name.toLowerCase().endsWith('.flac')));
+    });
+    if (flac) fileName = flac.name;
+  }
+  if (fileName) {
+    return {
+      streamUrl: 'https://archive.org/download/' + encodeURIComponent(iaId) + '/' + encodeURIComponent(fileName),
+      track: {
+        id: String(originalId),
+        audioQuality: 'LOSSLESS',
+        mimeType: 'audio/flac',
+        bitDepth: 16,
+        sampleRate: 44100,
+        audioModes: ['STEREO']
+      }
+    };
+  }
+  return { streamUrl: null };
 }
 
 async function getTrackStreamUrl(id, quality, context) {
   try {
     var rawId = decodeURIComponent(String(id));
     if (rawId.indexOf('pm_') === 0 || rawId.indexOf('pm::') === 0) {
-      var cleanPmId = rawId.replace(/^(pm_|pm::)/, '');
-      var pmRes = await json(PENCARI_BASE + '/stream/' + encodeURIComponent(cleanPmId), null, 8000);
-      if (pmRes && pmRes.url) {
-        return {
-          streamUrl: pmRes.url,
-          track: {
-            id: String(id),
-            audioQuality: 'LOSSLESS',
-            mimeType: pmRes.mimeType || 'audio/flac',
-            bitDepth: Number(pmRes.bitDepth) || 24,
-            sampleRate: Number(pmRes.sampleRate) || 96000,
-            audioModes: ['STEREO']
-          }
-        };
-      }
-    } else if (rawId.indexOf('ia_') === 0 || rawId.indexOf('ia::') === 0) {
-      var clean = rawId.replace(/^(ia_|ia::)/, '');
-      var sep = clean.indexOf('___') >= 0 ? '___' : '::';
-      var parts = clean.split(sep);
-      var iaId = parts[0];
-      var fileName = parts[1];
-      if (!fileName) {
-        var mRes = await json('https://archive.org/metadata/' + encodeURIComponent(iaId), null, 8000);
-        var files = (mRes && mRes.files) || [];
-        var flac = files.find(function (f) { return (f.format === 'Flac' || (f.name && f.name.toLowerCase().endsWith('.flac'))); });
-        if (flac) fileName = flac.name;
-      }
-      if (fileName) {
-        return {
-          streamUrl: 'https://archive.org/download/' + encodeURIComponent(iaId) + '/' + encodeURIComponent(fileName),
-          track: {
-            id: String(id),
-            audioQuality: 'LOSSLESS',
-            mimeType: 'audio/flac',
-            bitDepth: 16,
-            sampleRate: 44100,
-            audioModes: ['STEREO']
-          }
-        };
-      }
+      return await resolvePencariStream(rawId.replace(/^(pm_|pm::)/, ''), id);
     }
-
-    // Default to Monochrome (Direct Tidal FLAC)
-    var cleanMonoId = rawId.replace(/^(mono_|mono::|pm_|pm::|ia_|ia::)/, '').replace(/^[a-zA-Z0-9_-]+::/, '');
-    return {
-      streamUrl: MONO_BASE + '/track/' + encodeURIComponent(cleanMonoId),
-      track: {
-        id: String(id),
-        audioQuality: 'LOSSLESS',
-        mimeType: 'audio/flac',
-        bitDepth: 16,
-        sampleRate: 44100,
-        audioModes: ['STEREO']
-      }
-    };
+    if (rawId.indexOf('wm_') === 0) {
+      return await resolveWikimediaStream(rawId.replace(/^wm_/, ''), id);
+    }
+    if (rawId.indexOf('ia_') === 0 || rawId.indexOf('ia::') === 0) {
+      return await resolveArchiveStream(rawId.replace(/^(ia_|ia::)/, ''), id);
+    }
+    if (rawId.indexOf('aud_') === 0) {
+      var audId = rawId.replace(/^aud_/, '');
+      return {
+        streamUrl: AUDIUS_BASE + '/tracks/' + encodeURIComponent(audId) + '/stream?app_name=Wiochord',
+        track: {
+          id: String(id),
+          audioQuality: 'HIGH',
+          mimeType: 'audio/mpeg',
+          bitrate: 320,
+          audioModes: ['STEREO']
+        }
+      };
+    }
+    return { streamUrl: null };
   } catch (_) {
-    var fallbackId = decodeURIComponent(String(id)).replace(/^(mono_|mono::|pm_|pm::|ia_|ia::)/, '').replace(/^[a-zA-Z0-9_-]+::/, '');
-    return {
-      streamUrl: MONO_BASE + '/track/' + encodeURIComponent(fallbackId),
-      track: {
-        id: String(id),
-        audioQuality: 'LOSSLESS',
-        mimeType: 'audio/flac',
-        bitDepth: 16,
-        sampleRate: 44100,
-        audioModes: ['STEREO']
-      }
-    };
+    return { streamUrl: null };
   }
 }
 

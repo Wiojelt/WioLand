@@ -3,17 +3,9 @@
     "id": "wiochord-lossless",
     "name": "⚡ Wiochord Lossless ⚡",
     "type": "wiochord-lossless",
-    "url": "https://tracks.monochrome.st",
-    "speed": "⚡ En Hızlı (Tidal + Telegram Hi-Res Akıllı Seçim)",
-    "latency": "~350ms"
-  },
-  {
-    "id": "dial-monochrome",
-    "name": "Dial Monochrome FLAC",
-    "type": "monochrome",
-    "url": "https://tracks.monochrome.st",
-    "speed": "⚡ Doğrudan Tidal Kayıpsız FLAC",
-    "latency": "~500ms"
+    "url": "https://stream.pencarimovie.com/66ff097863dedb7ccd8401d5ffe616f3/music",
+    "speed": "⚡ Otomatik Failover (Pencari Hi-Res + Wikimedia FLAC + Archive + Audius)",
+    "latency": "~600ms"
   },
   {
     "id": "pencarimusic",
@@ -24,11 +16,27 @@
     "latency": "~600ms"
   },
   {
+    "id": "wikimedia-flac",
+    "name": "Wikimedia Commons FLAC",
+    "type": "wikimedia",
+    "url": "https://commons.wikimedia.org",
+    "speed": "🎼 Açık Kaynak & Musopen Kayıpsız FLAC",
+    "latency": "~500ms"
+  },
+  {
     "id": "archive-flac",
     "name": "Internet Archive FLAC",
     "type": "archive",
     "url": "https://archive.org",
-    "speed": "🌐 960k+ Albüm & Canlı Konser Kaydı",
+    "speed": "🌐 960k+ Albüm & Canlı Konser FLAC Arşivi",
     "latency": "~800ms"
+  },
+  {
+    "id": "audius-open",
+    "name": "Audius Open 320",
+    "type": "audius",
+    "url": "https://api.audius.co",
+    "speed": "🎧 Merkeziyetsiz Açık Katalog (320kbps)",
+    "latency": "~650ms"
   }
 ]

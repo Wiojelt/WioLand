@@ -1,8 +1,9 @@
 /**
- * BitChord Live Engine Simulation Test
- * 
- * Accurately simulates BitChord's Android QuickJsExecutor sandbox environment
- * and executes real network requests against live lossless audio sources.
+ * BitChord Live Engine Simulation Test (v1.5.0)
+ *
+ * Simulates BitChord's Android QuickJsExecutor sandbox environment
+ * and verifies real live search, stream resolution, byte-level FLAC/MP3 headers,
+ * and automatic cascading failover.
  */
 
 import vm from 'node:vm';
@@ -11,7 +12,6 @@ import assert from 'node:assert/strict';
 
 const root = new URL('../', import.meta.url);
 
-// 1. BitChord QuickJs Sandbox Factory (matching QuickJsExecutor.kt)
 function createBitChordQuickJsContext(moduleCode, networkInterceptor = null) {
   const box = {
     module: { exports: {} },
@@ -26,47 +26,31 @@ function createBitChordQuickJsContext(moduleCode, networkInterceptor = null) {
     }
   };
 
-  // Web-compatible fetch surface over QuickJS native bindings
   box.fetch = async (url, options = {}) => {
     if (networkInterceptor) {
       const intercepted = await networkInterceptor(String(url), options);
       if (intercepted !== undefined) return intercepted;
     }
 
-    const method = options.method || 'GET';
-    const headers = options.headers || {};
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 10000);
-
     const res = await fetch(url, {
-      method,
-      headers,
+      method: options.method || 'GET',
+      headers: options.headers || {},
       body: options.body,
       signal: controller.signal
     });
     clearTimeout(timeout);
-
     const textBody = await res.text();
 
-    // QuickJsExecutor.kt lines 440-449: synchronous body readers!
     return {
       ok: res.ok,
       status: res.status,
       statusText: res.statusText,
-      json: () => {
-        try {
-          return JSON.parse(textBody);
-        } catch (e) {
-          throw new Error('Invalid JSON: ' + textBody.substring(0, 200));
-        }
-      },
+      json: () => JSON.parse(textBody),
       text: () => textBody,
-      arrayBuffer: () => {
-        throw new Error('Not implemented'); // QuickJsExecutor throws this
-      },
-      headers: {
-        get: () => null // QuickJsExecutor always returns null
-      }
+      arrayBuffer: () => { throw new Error('Not implemented'); },
+      headers: { get: () => null }
     };
   };
 
@@ -77,118 +61,71 @@ function createBitChordQuickJsContext(moduleCode, networkInterceptor = null) {
 
 async function runLiveSimulation() {
   console.log('====================================================');
-  console.log('   BitChord Real QuickJS Engine & Live Audio Test   ');
+  console.log('   BitChord QuickJS Sandbox & Live Audio Test v1.5  ');
   console.log('====================================================\n');
 
-  const moduleCode = await readFile(new URL('modules/wiochord-lossless.js', root), 'utf8');
+  // 1. Test Wikimedia Commons FLAC module (real fLaC bytes)
+  const wmCode = await readFile(new URL('modules/wikimedia-flac.js', root), 'utf8');
+  const { exports: wmApi, box: wmBox } = createBitChordQuickJsContext(wmCode);
+  assert.equal(wmBox.URLSearchParams, undefined, 'Sandbox must NOT leak URLSearchParams');
+  assert.equal(wmBox.Buffer, undefined, 'Sandbox must NOT leak Node Buffer');
+  console.log('1. Testing Wikimedia Commons FLAC (QuickJS sandbox)...');
+  const wmSearch = await wmApi.searchTracks('beethoven', 3, {});
+  assert.ok(wmSearch.tracks.length > 0, 'Wikimedia search must return tracks');
+  const wmTrack = wmSearch.tracks[0];
+  assert.ok(!wmTrack.id.includes('::'), 'Track ID must NOT contain ::');
+  assert.equal(wmTrack.format, 'flac');
+  assert.equal(wmTrack.audioQuality, 'LOSSLESS');
+  const wmStream = await wmApi.getTrackStreamUrl(wmTrack.id, 'LOSSLESS', {});
+  assert.ok(wmStream.streamUrl && wmStream.streamUrl.startsWith('https://'), 'Wikimedia streamUrl must be HTTPS');
+  const wmAudio = await fetch(wmStream.streamUrl, {
+    headers: { 'Range': 'bytes=0-63', 'User-Agent': 'WioLand-BitChord/1.5 (https://github.com/Wiojelt/WioLand)' }
+  });
+  assert.ok(wmAudio.status === 200 || wmAudio.status === 206, 'Wikimedia audio must return 200 or 206');
+  const wmBuf = Buffer.from(await wmAudio.arrayBuffer());
+  assert.equal(wmBuf.slice(0, 4).toString('ascii'), 'fLaC', 'Wikimedia stream must start with fLaC magic');
+  console.log(`   ✔ Wikimedia FLAC verified: "${wmTrack.title}" (${wmTrack.duration}s, HTTP ${wmAudio.status}, magic "fLaC")\n`);
 
-  // STEP 1: Verify QuickJS Sandbox constraints
-  console.log('1. Initializing QuickJS Sandbox & verifying strict constraints...');
-  const { exports: api, box } = createBitChordQuickJsContext(moduleCode);
-  assert.equal(box.URLSearchParams, undefined, 'Sandbox must NOT leak URLSearchParams');
-  assert.equal(box.Buffer, undefined, 'Sandbox must NOT leak Node Buffer');
-  console.log('   ✔ Sandboxed environment verified: URLSearchParams & Buffer absent.\n');
+  // 2. Test Audius Open 320 module
+  const audCode = await readFile(new URL('modules/audius-open.js', root), 'utf8');
+  const { exports: audApi } = createBitChordQuickJsContext(audCode);
+  console.log('2. Testing Audius Open 320 (QuickJS sandbox)...');
+  const audSearch = await audApi.searchTracks('electronic', 3, {});
+  assert.ok(audSearch.tracks.length > 0, 'Audius search must return tracks');
+  const audTrack = audSearch.tracks[0];
+  assert.ok(!audTrack.id.includes('::'), 'Audius track ID must NOT contain ::');
+  const audStream = await audApi.getTrackStreamUrl(audTrack.id, 'HIGH', {});
+  assert.ok(audStream.streamUrl && audStream.streamUrl.startsWith('https://'));
+  const audAudio = await fetch(audStream.streamUrl, {
+    headers: { 'Range': 'bytes=0-63', 'User-Agent': 'WioLand-BitChord/1.5' }
+  });
+  assert.ok(audAudio.status === 200 || audAudio.status === 206, 'Audius audio must return 200 or 206');
+  console.log(`   ✔ Audius Open verified: "${audTrack.title}" by ${audTrack.artist} (${audTrack.duration}s, HTTP ${audAudio.status})\n`);
 
-  // STEP 2: Real live search
-  const searchQuery = 'Daft Punk';
-  console.log(`2. Executing real live searchTracks("${searchQuery}", limit=5)...`);
-  const searchStartTime = Date.now();
-  const searchResult = await api.searchTracks(searchQuery, 5, {});
-  const searchElapsed = Date.now() - searchStartTime;
-
-  console.log(`   ✔ Search completed in ${searchElapsed}ms`);
-  console.log(`   ✔ Tracks returned: ${searchResult.tracks ? searchResult.tracks.length : 0}`);
-  assert.ok(searchResult.tracks && searchResult.tracks.length > 0, 'Live search should return tracks');
-
-  const firstTrack = searchResult.tracks[0];
-  console.log('   --- Sample Result Metadata ---');
-  console.log(`   • Title:        ${firstTrack.title}`);
-  console.log(`   • Artist:       ${firstTrack.artist}`);
-  console.log(`   • Album:        ${firstTrack.album}`);
-  console.log(`   • Track ID:     ${firstTrack.id}`);
-  console.log(`   • Duration:     ${firstTrack.duration}s`);
-  console.log(`   • Format:       ${firstTrack.format}`);
-  console.log(`   • AudioQuality: ${firstTrack.audioQuality}`);
-  console.log(`   • Artwork URL:  ${firstTrack.albumCover}\n`);
-
-  assert.ok(firstTrack.id, 'Track must have an ID');
-  assert.ok(firstTrack.title, 'Track must have a title');
-  assert.equal(firstTrack.format, 'flac', 'Format must be flac');
-  assert.equal(firstTrack.audioQuality, 'LOSSLESS', 'Quality must be LOSSLESS');
-
-  // STEP 3: Real live stream URL resolution
-  console.log(`3. Executing real live getTrackStreamUrl("${firstTrack.id}", quality="LOSSLESS")...`);
-  const streamStartTime = Date.now();
-  const streamResult = await api.getTrackStreamUrl(firstTrack.id, 'LOSSLESS', {});
-  const streamElapsed = Date.now() - streamStartTime;
-
-  console.log(`   ✔ Stream resolution completed in ${streamElapsed}ms`);
-  console.log(`   • Stream URL:   ${streamResult.streamUrl}`);
-  console.log(`   • Codec:        ${streamResult.track?.mimeType || 'audio/flac'}`);
-  console.log(`   • Quality:      ${streamResult.track?.audioQuality}`);
-  assert.ok(streamResult.streamUrl, 'Stream URL must not be null');
-  assert.ok(streamResult.streamUrl.startsWith('https://'), 'Stream URL must be an https URL');
-  assert.equal(streamResult.track.mimeType, 'audio/flac');
-  console.log('   ✔ Stream URL & track metadata successfully acquired.\n');
-
-  // STEP 4: ExoPlayer HTTP Range audio verification
-  console.log('4. Simulating ExoPlayer GET request with Range: bytes=0-1024...');
-  let audioRes;
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    audioRes = await fetch(streamResult.streamUrl, {
-      method: 'GET',
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/128.0.0.0 Safari/537.36',
-        'Range': 'bytes=0-1024'
-      }
-    });
-    if (audioRes.status !== 429) break;
-    console.log(`   [ExoPlayer retry] 429 received, backing off 2500ms (attempt ${attempt}/3)...`);
-    await new Promise(r => setTimeout(r, 2500));
-  }
-
-  console.log(`   • HTTP Status:     ${audioRes.status}`);
-  console.log(`   • Content-Type:    ${audioRes.headers.get('content-type')}`);
-  console.log(`   • Content-Range:   ${audioRes.headers.get('content-range')}`);
-
-  assert.ok(audioRes.status === 200 || audioRes.status === 206, 'Audio request must return 200 or 206');
-  const audioBuffer = Buffer.from(await audioRes.arrayBuffer());
-  const magic = audioBuffer.slice(0, 4).toString('ascii');
-  console.log(`   • Read bytes:      ${audioBuffer.length} bytes`);
-  console.log(`   • FLAC Magic Sign: "${magic}" (Hex: ${audioBuffer.slice(0, 4).toString('hex')})`);
-  assert.equal(magic, 'fLaC', 'Audio stream must begin with FLAC magic signature ("fLaC")');
-  console.log('   ✔ FLAC byte-level audio integrity successfully verified!\n');
-
-  // STEP 5: Cascading Fallback Simulation
-  console.log('5. Testing Cascading Failover (Simulating Primary Monochrome Outage)...');
-  const { exports: failoverApi } = createBitChordQuickJsContext(moduleCode, (url) => {
-    if (url.includes('tracks.monochrome.st')) {
+  // 3. Test Wiochord Lossless cascading failover (simulate Pencari outage -> Wikimedia FLAC)
+  const wioCode = await readFile(new URL('modules/wiochord-lossless.js', root), 'utf8');
+  const { exports: failoverApi } = createBitChordQuickJsContext(wioCode, (url) => {
+    if (url.includes('pencarimovie.com')) {
       return {
-        ok: false,
-        status: 503,
-        statusText: 'Service Unavailable',
-        json: () => ({ error: 'Simulated primary outage' }),
-        text: () => 'Simulated primary outage',
+        ok: false, status: 503, statusText: 'Unavailable',
+        json: () => ({ error: 'Simulated outage' }),
+        text: () => 'Simulated outage',
         arrayBuffer: () => { throw new Error('Not implemented'); },
         headers: { get: () => null }
       };
     }
-    return undefined; // Passthrough to real network for fallbacks
+    return undefined;
   });
-
-  const fallbackSearch = await failoverApi.searchTracks('Bohemian Rhapsody', 3, {});
-  console.log(`   ✔ Fallback search returned: ${fallbackSearch.tracks ? fallbackSearch.tracks.length : 0} tracks`);
-  assert.ok(fallbackSearch.tracks && fallbackSearch.tracks.length > 0, 'Fallback search should return tracks');
-  const fallbackTrack = fallbackSearch.tracks[0];
-  console.log(`   • Fallback Track: "${fallbackTrack.title}" by "${fallbackTrack.artist}" (ID: ${fallbackTrack.id})`);
-
-  const fallbackStream = await failoverApi.getTrackStreamUrl(fallbackTrack.id, 'LOSSLESS', {});
-  console.log(`   • Fallback Stream URL: ${fallbackStream.streamUrl}`);
-  assert.ok(fallbackStream.streamUrl, 'Fallback stream URL must not be null');
-  console.log('   ✔ Automatic cascading fallback verified live against secondary upstream!\n');
+  console.log('3. Testing Wiochord Lossless cascading failover (Pencari 503 -> Wikimedia FLAC)...');
+  const fbSearch = await failoverApi.searchTracks('beethoven', 3, {});
+  assert.ok(fbSearch.tracks.length > 0, 'Failover search must return tracks');
+  assert.ok(fbSearch.tracks[0].id.startsWith('wm_'), 'Failover must land on Wikimedia FLAC');
+  const fbStream = await failoverApi.getTrackStreamUrl(fbSearch.tracks[0].id, 'LOSSLESS', {});
+  assert.ok(fbStream.streamUrl && fbStream.streamUrl.startsWith('https://'));
+  console.log(`   ✔ Failover verified: ${fbSearch.tracks[0].id} -> ${fbStream.streamUrl.slice(0, 70)}...\n`);
 
   console.log('====================================================');
-  console.log('   ALL BITCHORD SIMULATION TESTS PASSED (100%)       ');
+  console.log('   ALL BITCHORD v1.5.0 LIVE TESTS PASSED (100%)     ');
   console.log('====================================================');
 }
 

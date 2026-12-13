@@ -4,7 +4,7 @@
   "title": "⚡ Wiochord Lossless ⚡",
   "displayName": "⚡ Wiochord Lossless ⚡",
   "description": "Multi-catalog lossless and Hi-Res music modules with automatic failover",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "logo": "https://raw.githubusercontent.com/Wiojelt/WioLand/main/bitchord/logo.svg",
   "icon": "https://raw.githubusercontent.com/Wiojelt/WioLand/main/bitchord/logo.svg",
   "checkValidLossless": 0,
@@ -14,32 +14,10 @@
       "id": "wiojelt-wiochord-lossless",
       "name": "⚡ Wiochord Lossless ⚡",
       "author": "WioJelt",
-      "version": "0.3.0",
-      "code": 5,
+      "version": "0.4.0",
+      "code": 6,
       "type": "MODULE",
       "download": "modules/wiochord-lossless.js",
-      "trusted": false,
-      "logo": "https://raw.githubusercontent.com/Wiojelt/WioLand/main/bitchord/logo.svg",
-      "icon": "https://raw.githubusercontent.com/Wiojelt/WioLand/main/bitchord/logo.svg",
-      "tags": [
-        "lossless",
-        "flac",
-        "hi-res"
-      ],
-      "labels": [
-        "lossless",
-        "flac",
-        "hi-res"
-      ]
-    },
-    {
-      "id": "wiojelt-dial-monochrome",
-      "name": "Dial Monochrome FLAC",
-      "author": "WioJelt",
-      "version": "0.3.0",
-      "code": 5,
-      "type": "MODULE",
-      "download": "modules/dial-monochrome.js",
       "trusted": false,
       "logo": "https://raw.githubusercontent.com/Wiojelt/WioLand/main/bitchord/logo.svg",
       "icon": "https://raw.githubusercontent.com/Wiojelt/WioLand/main/bitchord/logo.svg",
@@ -58,10 +36,32 @@
       "id": "wiojelt-pencarimusic",
       "name": "PencariMusic Hi-Res 24-bit",
       "author": "WioJelt",
-      "version": "0.3.0",
-      "code": 5,
+      "version": "0.4.0",
+      "code": 6,
       "type": "MODULE",
       "download": "modules/pencarimusic.js",
+      "trusted": false,
+      "logo": "https://raw.githubusercontent.com/Wiojelt/WioLand/main/bitchord/logo.svg",
+      "icon": "https://raw.githubusercontent.com/Wiojelt/WioLand/main/bitchord/logo.svg",
+      "tags": [
+        "lossless",
+        "flac",
+        "hi-res"
+      ],
+      "labels": [
+        "lossless",
+        "flac",
+        "hi-res"
+      ]
+    },
+    {
+      "id": "wiojelt-wikimedia-flac",
+      "name": "Wikimedia Commons FLAC",
+      "author": "WioJelt",
+      "version": "0.4.0",
+      "code": 6,
+      "type": "MODULE",
+      "download": "modules/wikimedia-flac.js",
       "trusted": false,
       "logo": "https://raw.githubusercontent.com/Wiojelt/WioLand/main/bitchord/logo.svg",
       "icon": "https://raw.githubusercontent.com/Wiojelt/WioLand/main/bitchord/logo.svg",
@@ -80,10 +80,32 @@
       "id": "wiojelt-archive-flac",
       "name": "Internet Archive FLAC",
       "author": "WioJelt",
-      "version": "0.3.0",
-      "code": 5,
+      "version": "0.4.0",
+      "code": 6,
       "type": "MODULE",
       "download": "modules/archive-flac.js",
+      "trusted": false,
+      "logo": "https://raw.githubusercontent.com/Wiojelt/WioLand/main/bitchord/logo.svg",
+      "icon": "https://raw.githubusercontent.com/Wiojelt/WioLand/main/bitchord/logo.svg",
+      "tags": [
+        "lossless",
+        "flac",
+        "hi-res"
+      ],
+      "labels": [
+        "lossless",
+        "flac",
+        "hi-res"
+      ]
+    },
+    {
+      "id": "wiojelt-audius-open",
+      "name": "Audius Open 320",
+      "author": "WioJelt",
+      "version": "0.4.0",
+      "code": 6,
+      "type": "MODULE",
+      "download": "modules/audius-open.js",
       "trusted": false,
       "logo": "https://raw.githubusercontent.com/Wiojelt/WioLand/main/bitchord/logo.svg",
       "icon": "https://raw.githubusercontent.com/Wiojelt/WioLand/main/bitchord/logo.svg",

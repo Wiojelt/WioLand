@@ -4,9 +4,9 @@
 
 # ⚡ Wiochord Lossless ⚡
 
-Multi-catalog Lossless and Hi-Res music modules with automatic failover.
+Multi-catalog Lossless, Hi-Res, and Open Audio modules for BitChord & Dial with automatic failover (`v1.5.0`).
 
-**[Manifest URL](https://raw.githubusercontent.com/Wiojelt/WioLand/main/bitchord/manifest.json)** · **[Website](https://wiojelt.github.io/#bitchord)** · **[BitChord](https://github.com/kushagrasinghx/BitChord)** · **[Dial (Fork)](https://github.com/steeben/Dial)**
+**[Manifest URL](https://raw.githubusercontent.com/Wiojelt/WioLand/main/bitchord/manifest.json)** · **[Website](https://wiojelt.github.io/#bitchord)** · **[Source Research](SOURCES_RESEARCH.md)** · **[BitChord](https://github.com/kushagrasinghx/BitChord)**
 
 </div>
 
@@ -20,14 +20,15 @@ Multi-catalog Lossless and Hi-Res music modules with automatic failover.
 https://raw.githubusercontent.com/Wiojelt/WioLand/main/bitchord/manifest.json
 ```
 
-## Sources (Çoklu Katalog Kayıpsız Kaynaklar / Multi-Catalog Lossless)
+## Sources (v1.5.0 · 5 Doğrulanmış Canlı Modül)
 
-1. **⚡ Wiochord Lossless ⚡** `~350ms` (Tidal + Telegram Hi-Res otomatik yarış ve failover)
-2. **Dial Monochrome FLAC** `~500ms` (Doğrudan Tidal 16-bit 44.1kHz FLAC akışı)
-3. **PencariMusic Hi-Res 24-bit** `~600ms` (24-bit 96kHz / 192kHz stüdyo master FLAC & zengin Türkçe/global katalog)
-4. **Internet Archive FLAC** `~800ms` (960.000+ canlı konser, nadir kayıt ve açık FLAC arşivi)
+1. **⚡ Wiochord Lossless ⚡** `~600ms` — Sıralı otomatik failover: PencariMusic Hi-Res → Wikimedia Commons FLAC → Internet Archive FLAC → Audius Open 320
+2. **PencariMusic Hi-Res 24-bit** `~600ms` — 24-bit 96kHz / 192kHz master FLAC (geçici meşguliyet için otomatik yeniden deneme destekli)
+3. **Wikimedia Commons FLAC** `~500ms` — Açık kaynak & Musopen kamu malı gerçek `fLaC` kayıtları (HTTP 206 doğrulandı)
+4. **Internet Archive FLAC** `~800ms` — 960.000+ canlı konser ve açık FLAC arşivi
+5. **Audius Open 320** `~650ms` — Merkeziyetsiz açık API, oturumsuz 320kbps MP3 akışı (HTTP 206 doğrulandı)
 
-Tek bir backend yerine bağımsız ve çalışan 4 farklı ağ üzerinden parça eşleşmesi ve gerçek FLAC aktarımı sağlanır.
+> Not: `tracks.monochrome.st` akış uç noktası Cloudflare Turnstile oturum kapısına (`HTTP 401`) geçtiği için birincil kaynaktan çıkarıldı. Detaylar: [SOURCES_RESEARCH.md](SOURCES_RESEARCH.md).
 
 ---
 
