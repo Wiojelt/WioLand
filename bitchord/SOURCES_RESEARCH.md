@@ -22,3 +22,13 @@ Primary-source audit of `fmhy.net/audio`, `monochrome-music/monochrome`, `mornye
 | **Monochrome (`tracks.monochrome.st`)** | `/track/155102871061270528` | HTTP 200 | **HTTP 401** (Cloudflare Turnstile required) | Removed from primary |
 | **Jamendo** | `api.jamendo.com/v3.0/tracks/` | HTTP 200 (`code: 5`) | Requires registered `client_id` | No |
 | **Mirlo** | `api.mirlo.space/v1/tracks` | HTTP 200 | Preview-only (`isPreview: true`) unless purchased | No |
+
+## 3. FMHY Downloadable Open-Source Apps & REA Artifact Audit
+
+| App / Package | Repo / Artifact | Backend / Protocol | Result |
+| --- | --- | --- | --- |
+| **KHInsider / KHI-DL** | [`khinsider.squid.wtf`](https://khinsider.squid.wtf/) & [`madLinux7/khi-explorer`](https://github.com/madLinux7/khi-explorer) | Public JSON API (`/api/search`, `/api/album?url=`, `/api/resolve?url=`) | **Integrated in v1.6.0 (`khinsider-flac`):** Verified HTTP 206, 14.9 MB, `fLaC` magic bytes, zero auth. |
+| **ArchiveTune Modules** | [`rukamori/ArchiveTuneModules`](https://github.com/rukamori/ArchiveTuneModules) (`jiosaavn.arch` inspected via REA `open_binary` + `inspect_artifact`, sha256 `a571e261...`) | ZIP archive (`tidal.arch`, `qobuz.arch`, `jiosaavn.arch`); Tidal/Qobuz require user's own paid subscription tokens | Not credential-free; excluded. |
+| **Squidify Desktop** | [`kobayashi90/squidify-desktop`](https://github.com/kobayashi90/squidify-desktop) (`www.squidify.org`) | Navidrome / OpenSubsonic (`0.64.2`) — `/rest/ping.view` requires user credentials (`code: 10`) | Account-gated Subsonic; excluded. |
+| **BeatBoss / Audion / Nuclear / Revera** | [`TheVolecitor/BeatBoss`](https://github.com/TheVolecitor/BeatBoss), [`dupitydumb/Audion`](https://github.com/dupitydumb/Audion), [`nukeop/nuclear`](https://github.com/nukeop/nuclear), [`caruno-git/Revera`](https://github.com/caruno-git/Revera) | Plugin host architectures (QuickJS / Tauri / Flutter); no built-in unauthenticated FLAC backend of their own | Architecture reference only. |
+

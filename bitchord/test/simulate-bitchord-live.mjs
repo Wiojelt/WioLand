@@ -86,6 +86,22 @@ async function runLiveSimulation() {
   assert.equal(wmBuf.slice(0, 4).toString('ascii'), 'fLaC', 'Wikimedia stream must start with fLaC magic');
   console.log(`   ✔ Wikimedia FLAC verified: "${wmTrack.title}" (${wmTrack.duration}s, HTTP ${wmAudio.status}, magic "fLaC")\n`);
 
+  // 1b. Test KHInsider OST FLAC module (real fLaC bytes)
+  const khiCode = await readFile(new URL('modules/khinsider-flac.js', root), 'utf8');
+  const { exports: khiApi } = createBitChordQuickJsContext(khiCode);
+  console.log('1b. Testing KHInsider OST FLAC (QuickJS sandbox)...');
+  const khiSearch = await khiApi.searchTracks('zelda', 3, {});
+  assert.ok(khiSearch.tracks.length > 0, 'KHInsider search must return tracks');
+  const khiTrack = khiSearch.tracks[0];
+  assert.ok(!khiTrack.id.includes('::'), 'KHInsider track ID must NOT contain ::');
+  const khiStream = await khiApi.getTrackStreamUrl(khiTrack.id, 'LOSSLESS', {});
+  assert.ok(khiStream.streamUrl && khiStream.streamUrl.startsWith('https://'), 'KHInsider streamUrl must be HTTPS');
+  const khiAudio = await fetch(khiStream.streamUrl, { headers: { 'Range': 'bytes=0-63' } });
+  assert.ok(khiAudio.status === 200 || khiAudio.status === 206, 'KHInsider audio must return 200 or 206');
+  const khiBuf = Buffer.from(await khiAudio.arrayBuffer());
+  assert.equal(khiBuf.slice(0, 4).toString('ascii'), 'fLaC', 'KHInsider FLAC stream must start with fLaC magic');
+  console.log(`   ✔ KHInsider FLAC verified: "${khiTrack.title}" (${khiTrack.duration}s, HTTP ${khiAudio.status}, magic "fLaC")\n`);
+
   // 2. Test Audius Open 320 module
   const audCode = await readFile(new URL('modules/audius-open.js', root), 'utf8');
   const { exports: audApi } = createBitChordQuickJsContext(audCode);
@@ -116,8 +132,20 @@ async function runLiveSimulation() {
     }
     return undefined;
   });
-  console.log('3. Testing Wiochord Lossless cascading failover (Pencari 503 -> Wikimedia FLAC)...');
-  const fbSearch = await failoverApi.searchTracks('beethoven', 3, {});
+  console.log('3. Testing Wiochord Lossless cascading failover (Pencari + KHInsider 503 -> Wikimedia FLAC)...');
+  const { exports: failoverApi2 } = createBitChordQuickJsContext(wioCode, (url) => {
+    if (url.includes('pencarimovie.com') || url.includes('khinsider.squid.wtf')) {
+      return {
+        ok: false, status: 503, statusText: 'Unavailable',
+        json: () => ({ error: 'Simulated outage' }),
+        text: () => 'Simulated outage',
+        arrayBuffer: () => { throw new Error('Not implemented'); },
+        headers: { get: () => null }
+      };
+    }
+    return undefined;
+  });
+  const fbSearch = await failoverApi2.searchTracks('beethoven', 3, {});
   assert.ok(fbSearch.tracks.length > 0, 'Failover search must return tracks');
   assert.ok(fbSearch.tracks[0].id.startsWith('wm_'), 'Failover must land on Wikimedia FLAC');
   const fbStream = await failoverApi.getTrackStreamUrl(fbSearch.tracks[0].id, 'LOSSLESS', {});

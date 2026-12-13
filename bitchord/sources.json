@@ -4,7 +4,7 @@
     "name": "⚡ Wiochord Lossless ⚡",
     "type": "wiochord-lossless",
     "url": "https://stream.pencarimovie.com/66ff097863dedb7ccd8401d5ffe616f3/music",
-    "speed": "⚡ Otomatik Failover (Pencari Hi-Res + Wikimedia FLAC + Archive + Audius)",
+    "speed": "⚡ Otomatik Failover (Pencari + KHInsider FLAC + Wikimedia FLAC + Archive + Audius)",
     "latency": "~600ms"
   },
   {
@@ -14,6 +14,14 @@
     "url": "https://stream.pencarimovie.com/66ff097863dedb7ccd8401d5ffe616f3/music",
     "speed": "🚀 24-bit 96kHz / 192kHz Master FLAC",
     "latency": "~600ms"
+  },
+  {
+    "id": "khinsider-flac",
+    "name": "KHInsider OST FLAC",
+    "type": "khinsider",
+    "url": "https://khinsider.squid.wtf",
+    "speed": "🎮 Oyun & Anime Soundtrack Kayıpsız FLAC",
+    "latency": "~700ms"
   },
   {
     "id": "wikimedia-flac",

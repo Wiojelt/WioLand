@@ -17,6 +17,7 @@ function query(path, values) {
 
 var UA = 'WioLand-BitChord/1.5 (https://github.com/Wiojelt/WioLand)';
 var PENCARI_BASE = 'https://stream.pencarimovie.com/66ff097863dedb7ccd8401d5ffe616f3/music';
+var KHI_BASE = 'https://khinsider.squid.wtf';
 var AUDIUS_BASE = 'https://api.audius.co/v1';
 
 async function json(url, headers, timeoutMs) {
@@ -128,6 +129,52 @@ async function fetchPencari(text, limit) {
   return [];
 }
 
+function parseDurationText(str) {
+  if (!str) return 0;
+  var parts = String(str).split(':');
+  if (parts.length === 2) return (Number(parts[0]) || 0) * 60 + (Number(parts[1]) || 0);
+  if (parts.length === 3) return (Number(parts[0]) || 0) * 3600 + (Number(parts[1]) || 0) * 60 + (Number(parts[2]) || 0);
+  return Math.max(0, Math.round(Number(str) || 0));
+}
+
+async function fetchKhinsider(text, limit) {
+  try {
+    var searchLimit = Math.max(1, Math.min(20, limit || 10));
+    var sRes = await json(query(KHI_BASE + '/api/search', { q: text }), null, 7000);
+    var items = (sRes && sRes.items) || [];
+    if (!Array.isArray(items) || items.length === 0) return [];
+    var tracks = [];
+    for (var i = 0; i < Math.min(2, items.length) && tracks.length < searchLimit; i++) {
+      var albumUrl = items[i].url || ('https://downloads.khinsider.com' + items[i].id);
+      try {
+        var alb = await json(query(KHI_BASE + '/api/album', { url: albumUrl }), null, 7000);
+        var hasFlac = Array.isArray(alb.availableFormats) && alb.availableFormats.some(function (f) {
+          return String(f).toUpperCase() === 'FLAC';
+        });
+        var rows = (alb && alb.tracks) || [];
+        var artist = alb.primaryArtist || alb.albumArtist || (Array.isArray(alb.composers) && alb.composers.join(', ')) || items[i].title || 'KHInsider';
+        var cover = alb.coverUrl || items[i].icon || null;
+        for (var j = 0; j < rows.length && tracks.length < searchLimit; j++) {
+          var r = rows[j];
+          if (!r || !r.url || !r.title) continue;
+          tracks.push({
+            id: 'khi_' + encodeURIComponent(String(r.url)),
+            title: String(r.title),
+            artist: String(artist),
+            album: String(alb.name || items[i].title || ''),
+            albumCover: cover,
+            duration: parseDurationText(r.duration),
+            audioQuality: hasFlac ? 'LOSSLESS' : 'HIGH',
+            format: hasFlac ? 'flac' : 'mp3'
+          });
+        }
+      } catch (_) {}
+    }
+    return tracks;
+  } catch (_) {}
+  return [];
+}
+
 async function fetchWikimedia(text, limit) {
   try {
     var searchLimit = Math.max(1, Math.min(15, limit || 10));
@@ -194,24 +241,33 @@ async function searchTracks(text, limit, context) {
         return { tracks: pTracks, total: pTracks.length };
       }
 
-      // 2. Secondary: Wikimedia Commons FLAC
+      // 2. Secondary: KHInsider OST FLAC
+      var kTracks = await fetchKhinsider(text, searchLimit);
+      if (kTracks && kTracks.length > 0) {
+        return { tracks: kTracks, total: kTracks.length };
+      }
+
+      // 3. Tertiary: Wikimedia Commons FLAC
       var wTracks = await fetchWikimedia(text, searchLimit);
       if (wTracks && wTracks.length > 0) {
         return { tracks: wTracks, total: wTracks.length };
       }
 
-      // 3. Tertiary: Internet Archive FLAC
+      // 4. Internet Archive FLAC
       var iaTracks = await fetchArchive(text, searchLimit);
       if (iaTracks && iaTracks.length > 0) {
         return { tracks: iaTracks, total: iaTracks.length };
       }
 
-      // 4. Open 320kbps fallback: Audius
+      // 5. Open 320kbps fallback: Audius
       var audTracks = await fetchAudius(text, searchLimit);
       return { tracks: audTracks, total: audTracks.length };
     } else if (config.type === 'pencarimusic') {
       var pTracks = await fetchPencari(text, searchLimit);
       return { tracks: pTracks, total: pTracks.length };
+    } else if (config.type === 'khinsider') {
+      var kTracks = await fetchKhinsider(text, searchLimit);
+      return { tracks: kTracks, total: kTracks.length };
     } else if (config.type === 'wikimedia') {
       var wTracks = await fetchWikimedia(text, searchLimit);
       return { tracks: wTracks, total: wTracks.length };
@@ -247,6 +303,38 @@ async function resolvePencariStream(cleanPmId, originalId) {
       }
     } catch (_) {}
     if (attempt === 0) await sleep(1200);
+  }
+  return { streamUrl: null };
+}
+
+async function resolveKhinsiderStream(trackUrl, originalId) {
+  var res = await json(query(KHI_BASE + '/api/resolve', { url: trackUrl }), null, 8000);
+  var flacUrl = res && (res.flac || (res.directUrl && /\.flac(\?|$)/i.test(res.directUrl) ? res.directUrl : null));
+  if (flacUrl) {
+    return {
+      streamUrl: flacUrl,
+      track: {
+        id: String(originalId),
+        audioQuality: 'LOSSLESS',
+        mimeType: 'audio/flac',
+        bitDepth: 16,
+        sampleRate: 44100,
+        audioModes: ['STEREO']
+      }
+    };
+  }
+  var mp3Url = res && (res.mp3 || res.directUrl);
+  if (mp3Url) {
+    return {
+      streamUrl: mp3Url,
+      track: {
+        id: String(originalId),
+        audioQuality: 'HIGH',
+        mimeType: 'audio/mpeg',
+        bitrate: 320,
+        audioModes: ['STEREO']
+      }
+    };
   }
   return { streamUrl: null };
 }
@@ -312,6 +400,9 @@ async function getTrackStreamUrl(id, quality, context) {
     var rawId = decodeURIComponent(String(id));
     if (rawId.indexOf('pm_') === 0 || rawId.indexOf('pm::') === 0) {
       return await resolvePencariStream(rawId.replace(/^(pm_|pm::)/, ''), id);
+    }
+    if (rawId.indexOf('khi_') === 0) {
+      return await resolveKhinsiderStream(rawId.replace(/^khi_/, ''), id);
     }
     if (rawId.indexOf('wm_') === 0) {
       return await resolveWikimediaStream(rawId.replace(/^wm_/, ''), id);
