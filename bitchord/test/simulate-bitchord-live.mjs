@@ -118,6 +118,40 @@ async function runLiveSimulation() {
   assert.ok(audAudio.status === 200 || audAudio.status === 206, 'Audius audio must return 200 or 206');
   console.log(`   ✔ Audius Open verified: "${audTrack.title}" by ${audTrack.artist} (${audTrack.duration}s, HTTP ${audAudio.status})\n`);
 
+  // 2b. Test Radio-Browser FLAC module (real fLaC bytes)
+  const rbCode = await readFile(new URL('modules/radiobrowser-flac.js', root), 'utf8');
+  const { exports: rbApi } = createBitChordQuickJsContext(rbCode);
+  console.log('2b. Testing Radio-Browser FLAC (QuickJS sandbox)...');
+  const rbSearch = await rbApi.searchTracks('Radio Paradise', 3, {});
+  assert.ok(rbSearch.tracks.length > 0, 'RadioBrowser FLAC search must return stations');
+  const rbTrack = rbSearch.tracks[0];
+  const rbStream = await rbApi.getTrackStreamUrl(rbTrack.id, 'LOSSLESS', {});
+  assert.ok(rbStream.streamUrl && rbStream.streamUrl.startsWith('https://'));
+  const rbCtrl = new AbortController();
+  const rbTimer = setTimeout(() => rbCtrl.abort(), 8000);
+  const rbAudio = await fetch(rbStream.streamUrl, { headers: { 'Range': 'bytes=0-63' }, signal: rbCtrl.signal });
+  assert.ok(rbAudio.status === 200 || rbAudio.status === 206, 'RadioBrowser FLAC audio must return 200 or 206');
+  const rbReader = rbAudio.body.getReader();
+  const { value: rbChunk } = await rbReader.read();
+  rbReader.cancel().catch(() => {});
+  clearTimeout(rbTimer);
+  const rbBuf = Buffer.from(rbChunk || []);
+  const rbMagic = rbBuf.slice(0, 4).toString('ascii');
+  assert.ok(rbMagic === 'fLaC' || rbMagic === 'OggS', 'RadioBrowser FLAC stream must start with fLaC or OggS container magic, got: ' + rbMagic);
+  console.log(`   ✔ Radio-Browser FLAC verified: "${rbTrack.title}" (HTTP ${rbAudio.status}, magic "${rbMagic}")\n`);
+
+  // 2c. Test HearThis.at Open module
+  const htCode = await readFile(new URL('modules/hearthis-open.js', root), 'utf8');
+  const { exports: htApi } = createBitChordQuickJsContext(htCode);
+  console.log('2c. Testing HearThis.at Open (QuickJS sandbox)...');
+  const htSearch = await htApi.searchTracks('house', 3, {});
+  assert.ok(htSearch.tracks.length > 0, 'HearThis search must return tracks');
+  const htTrack = htSearch.tracks[0];
+  const htStream = await htApi.getTrackStreamUrl(htTrack.id, 'HIGH', {});
+  const htAudio = await fetch(htStream.streamUrl, { headers: { 'Range': 'bytes=0-63' } });
+  assert.ok(htAudio.status === 200 || htAudio.status === 206, 'HearThis audio must return 200 or 206');
+  console.log(`   ✔ HearThis.at Open verified: "${htTrack.title}" (${htTrack.duration}s, HTTP ${htAudio.status})\n`);
+
   // 3. Test Wiochord Lossless cascading failover (simulate Pencari outage -> Wikimedia FLAC)
   const wioCode = await readFile(new URL('modules/wiochord-lossless.js', root), 'utf8');
   const { exports: failoverApi } = createBitChordQuickJsContext(wioCode, (url) => {

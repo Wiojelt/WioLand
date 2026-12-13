@@ -4,7 +4,7 @@
     "name": "⚡ Wiochord Lossless ⚡",
     "type": "wiochord-lossless",
     "url": "https://stream.pencarimovie.com/66ff097863dedb7ccd8401d5ffe616f3/music",
-    "speed": "⚡ Otomatik Failover (Pencari + KHInsider FLAC + Wikimedia FLAC + Archive + Audius)",
+    "speed": "⚡ Otomatik Failover (Pencari + KHInsider + Wikimedia + Archive + Audius + HearThis)",
     "latency": "~600ms"
   },
   {
@@ -32,6 +32,14 @@
     "latency": "~500ms"
   },
   {
+    "id": "radiobrowser-flac",
+    "name": "Radio-Browser FLAC",
+    "type": "radiobrowser",
+    "url": "https://de1.api.radio-browser.info",
+    "speed": "📻 Açık Topluluk Canlı FLAC Radyoları",
+    "latency": "~480ms"
+  },
+  {
     "id": "archive-flac",
     "name": "Internet Archive FLAC",
     "type": "archive",
@@ -46,5 +54,13 @@
     "url": "https://api.audius.co",
     "speed": "🎧 Merkeziyetsiz Açık Katalog (320kbps)",
     "latency": "~650ms"
+  },
+  {
+    "id": "hearthis-open",
+    "name": "HearThis.at Open",
+    "type": "hearthis",
+    "url": "https://api-v2.hearthis.at",
+    "speed": "🎛️ DJ Set & Elektronik Açık API",
+    "latency": "~900ms"
   }
 ]

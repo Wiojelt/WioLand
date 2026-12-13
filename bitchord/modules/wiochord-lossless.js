@@ -1,6 +1,6 @@
 (function () {
 'use strict';
-var config = {"id":"wiochord-lossless","name":"⚡ Wiochord Lossless ⚡","type":"wiochord-lossless","url":"https://stream.pencarimovie.com/66ff097863dedb7ccd8401d5ffe616f3/music","speed":"⚡ Otomatik Failover (Pencari + KHInsider FLAC + Wikimedia FLAC + Archive + Audius)","latency":"~600ms"};
+var config = {"id":"wiochord-lossless","name":"⚡ Wiochord Lossless ⚡","type":"wiochord-lossless","url":"https://stream.pencarimovie.com/66ff097863dedb7ccd8401d5ffe616f3/music","speed":"⚡ Otomatik Failover (Pencari + KHInsider + Wikimedia + Archive + Audius + HearThis)","latency":"~600ms"};
 function setting(context, key, fallback) {
   var value = context && context.settings && context.settings[key];
   if (value && typeof value === 'object') value = value.value;
@@ -19,6 +19,8 @@ var UA = 'WioLand-BitChord/1.5 (https://github.com/Wiojelt/WioLand)';
 var PENCARI_BASE = 'https://stream.pencarimovie.com/66ff097863dedb7ccd8401d5ffe616f3/music';
 var KHI_BASE = 'https://khinsider.squid.wtf';
 var AUDIUS_BASE = 'https://api.audius.co/v1';
+var RADIOBROWSER_BASE = 'https://de1.api.radio-browser.info/json/stations/search';
+var HEARTHIS_BASE = 'https://api-v2.hearthis.at';
 
 async function json(url, headers, timeoutMs) {
   var h = { 'Accept': 'application/json', 'User-Agent': UA };
@@ -216,6 +218,57 @@ async function fetchArchive(text, limit) {
   return [];
 }
 
+async function fetchRadioBrowser(text, limit) {
+  try {
+    var searchLimit = Math.max(1, Math.min(20, limit || 10));
+    var params = { codec: 'FLAC', limit: searchLimit, order: 'votes', reverse: 'true', hidebroken: 'true' };
+    if (text && String(text).trim()) params.name = String(text).trim();
+    var rows = await json(query(RADIOBROWSER_BASE, params), null, 7000);
+    if (!Array.isArray(rows) || rows.length === 0) {
+      rows = await json(query(RADIOBROWSER_BASE, { codec: 'FLAC', limit: searchLimit, order: 'votes', reverse: 'true', hidebroken: 'true' }), null, 7000);
+    }
+    if (!Array.isArray(rows)) return [];
+    return rows.filter(function (s) {
+      return s && s.url_resolved && /^https:\/\//.test(s.url_resolved) && s.name;
+    }).slice(0, searchLimit).map(function (s) {
+      return {
+        id: 'rb_' + encodeURIComponent(String(s.url_resolved)),
+        title: String(s.name).trim(),
+        artist: String(s.country || s.tags || 'FLAC Radio').trim(),
+        album: 'Radio-Browser FLAC',
+        albumCover: (s.favicon && /^https:\/\//.test(s.favicon)) ? s.favicon : null,
+        duration: 0,
+        audioQuality: 'LOSSLESS',
+        format: 'flac'
+      };
+    });
+  } catch (_) {}
+  return [];
+}
+
+async function fetchHearThis(text, limit) {
+  try {
+    var searchLimit = Math.max(1, Math.min(20, limit || 10));
+    var rows = await json(query(HEARTHIS_BASE + '/search/', { t: text, count: searchLimit }), null, 7000);
+    if (!Array.isArray(rows)) return [];
+    return rows.filter(function (t) {
+      return t && t.stream_url && /^https:\/\//.test(t.stream_url) && t.title;
+    }).slice(0, searchLimit).map(function (t) {
+      return {
+        id: 'ht_' + encodeURIComponent(String(t.stream_url)),
+        title: String(t.title || ''),
+        artist: String((t.user && t.user.username) || 'HearThis.at'),
+        album: String(t.genre || 'HearThis.at'),
+        albumCover: t.artwork_url || t.thumb || null,
+        duration: Math.max(0, Math.round(Number(t.duration) || 0)),
+        audioQuality: 'HIGH',
+        format: 'mp3'
+      };
+    });
+  } catch (_) {}
+  return [];
+}
+
 async function fetchAudius(text, limit) {
   try {
     var searchLimit = Math.max(1, Math.min(20, limit || 10));
@@ -259,9 +312,13 @@ async function searchTracks(text, limit, context) {
         return { tracks: iaTracks, total: iaTracks.length };
       }
 
-      // 5. Open 320kbps fallback: Audius
+      // 5. Open 320kbps fallback: Audius -> HearThis.at
       var audTracks = await fetchAudius(text, searchLimit);
-      return { tracks: audTracks, total: audTracks.length };
+      if (audTracks && audTracks.length > 0) {
+        return { tracks: audTracks, total: audTracks.length };
+      }
+      var htTracks = await fetchHearThis(text, searchLimit);
+      return { tracks: htTracks, total: htTracks.length };
     } else if (config.type === 'pencarimusic') {
       var pTracks = await fetchPencari(text, searchLimit);
       return { tracks: pTracks, total: pTracks.length };
@@ -271,12 +328,18 @@ async function searchTracks(text, limit, context) {
     } else if (config.type === 'wikimedia') {
       var wTracks = await fetchWikimedia(text, searchLimit);
       return { tracks: wTracks, total: wTracks.length };
+    } else if (config.type === 'radiobrowser') {
+      var rbTracks = await fetchRadioBrowser(text, searchLimit);
+      return { tracks: rbTracks, total: rbTracks.length };
     } else if (config.type === 'archive') {
       var iaTracks = await fetchArchive(text, searchLimit);
       return { tracks: iaTracks, total: iaTracks.length };
     } else if (config.type === 'audius') {
       var audTracks = await fetchAudius(text, searchLimit);
       return { tracks: audTracks, total: audTracks.length };
+    } else if (config.type === 'hearthis') {
+      var htTracks = await fetchHearThis(text, searchLimit);
+      return { tracks: htTracks, total: htTracks.length };
     }
     return { tracks: [], total: 0 };
   } catch (_) {
@@ -409,6 +472,31 @@ async function getTrackStreamUrl(id, quality, context) {
     }
     if (rawId.indexOf('ia_') === 0 || rawId.indexOf('ia::') === 0) {
       return await resolveArchiveStream(rawId.replace(/^(ia_|ia::)/, ''), id);
+    }
+    if (rawId.indexOf('rb_') === 0) {
+      return {
+        streamUrl: rawId.replace(/^rb_/, ''),
+        track: {
+          id: String(id),
+          audioQuality: 'LOSSLESS',
+          mimeType: 'audio/flac',
+          bitDepth: 16,
+          sampleRate: 44100,
+          audioModes: ['STEREO']
+        }
+      };
+    }
+    if (rawId.indexOf('ht_') === 0) {
+      return {
+        streamUrl: rawId.replace(/^ht_/, ''),
+        track: {
+          id: String(id),
+          audioQuality: 'HIGH',
+          mimeType: 'audio/mpeg',
+          bitrate: 320,
+          audioModes: ['STEREO']
+        }
+      };
     }
     if (rawId.indexOf('aud_') === 0) {
       var audId = rawId.replace(/^aud_/, '');
