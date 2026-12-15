@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797233921,
+  "timestamp": 1797310394,
   "repos": [
     {
       "name": "WioSinema",
@@ -63,9 +63,11 @@
     {
       "name": "TurkSinema",
       "total": 118,
-      "healthy": 118,
-      "mismatches": 0,
-      "errors": [],
+      "healthy": 117,
+      "mismatches": 1,
+      "errors": [
+        "HDFilmCehennemi: Hash/Boyut farkı (Katalog: 130333B / Gerçek: 130319B)"
+      ],
       "icon_status": "Aktif (200)"
     },
     {
@@ -128,7 +130,7 @@
     },
     {
       "key": "papazsports",
-      "url": "https://www.papazsports1037.pro/",
+      "url": "https://www.papazsports1038.pro/",
       "status_code": 403,
       "state": "Korumada (Turnstile 403)",
       "detail": "Cloudflare Challenge Devrede — İstemci doğrudan bağlanamaz",
@@ -136,7 +138,7 @@
     },
     {
       "key": "ardaspor",
-      "url": "https://ardaspor43.top/",
+      "url": "https://ardaspor44.top/",
       "status_code": 200,
       "state": "Sağlıklı",
       "detail": "Kanal/Yayın erişimi aktif",
@@ -232,7 +234,7 @@
     },
     {
       "key": "jestyayin",
-      "url": "https://www.jestyayin983.com/",
+      "url": "https://www.jestyayin984.com/",
       "status_code": 200,
       "state": "Sağlıklı",
       "detail": "Kanal/Yayın erişimi aktif",
@@ -240,7 +242,7 @@
     },
     {
       "key": "trgoals",
-      "url": "https://www.trgoals184.top/",
+      "url": "https://www.trgoals186.top/",
       "status_code": 403,
       "state": "Korumada (Turnstile 403)",
       "detail": "Cloudflare Challenge Devrede — İstemci doğrudan bağlanamaz",
