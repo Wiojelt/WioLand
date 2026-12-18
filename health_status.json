@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797556868,
+  "timestamp": 1797580744,
   "repos": [
     {
       "name": "WioSinema",
@@ -209,9 +209,9 @@
     {
       "key": "beyazelma",
       "url": "https://beyazelma78.com/",
-      "status_code": 200,
-      "state": "Sağlıklı",
-      "detail": "Kanal/Yayın erişimi aktif",
+      "status_code": 0,
+      "state": "Ulaşılamıyor",
+      "detail": "DNS / Bağlantı zaman aşımı",
       "cf_challenge": false
     },
     {
