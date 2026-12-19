@@ -1,6 +1,6 @@
 # 🛡️ MegaWio Saatlik Sağlık & Bütünlük Raporu
 
-**Son Güncelleme:** `19.12.2026 10:36:34 (TSİ)`  
+**Son Güncelleme:** `19.12.2026 15:47:02 (TSİ)`  
 **Genel Sağlık Durumu:** ![Durum: Düzeltme Gerekli](https://img.shields.io/badge/Durum-D%C3%BCzeltme_Gerekli-red)  
 **Toplam Eklenti:** `277` | **Sağlıklı:** `267` | **Uyuşmazlık:** `10`
 
@@ -32,7 +32,7 @@
 | **daddylive** | `https://dlstreams.pk/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **streameast** | `https://v2.gostreameast.is/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **papazsports** | `https://www.papazsports1038.pro/` | 🔴 Korumada (Turnstile 403) | Cloudflare Challenge Devrede — İstemci doğrudan bağlanamaz |
-| **ardaspor** | `https://ardaspor46.top/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
+| **ardaspor** | `https://ardaspor.live/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **mahsunsports** | `https://mahsunsports64.xyz/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **crex** | `https://crex.com/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **inattv** | `https://inattvgiris.co/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
@@ -44,7 +44,7 @@
 | **beyazelma** | `https://beyazelma78.com/` | 🟡 Ulaşılamıyor | DNS / Bağlantı zaman aşımı |
 | **kralsportshd** | `https://kralsportshd.com/giris2/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **atomspor** | `https://www.atomsportv522.top/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
-| **jestyayin** | `https://www.jestyayin984.com/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
+| **jestyayin** | `https://www.jestyayin985.com/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **trgoals** | `https://www.trgoals186.top/` | 🔴 Korumada (Turnstile 403) | Cloudflare Challenge Devrede — İstemci doğrudan bağlanamaz |
 
 ---
