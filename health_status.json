@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797938253,
+  "timestamp": 1797966289,
   "repos": [
     {
       "name": "WioSinema",
@@ -128,7 +128,7 @@
     },
     {
       "key": "papazsports",
-      "url": "https://www.papazsports1038.pro/",
+      "url": "https://www.papazsports1039.pro/",
       "status_code": 403,
       "state": "Korumada (Turnstile 403)",
       "detail": "Cloudflare Challenge Devrede — İstemci doğrudan bağlanamaz",
@@ -136,15 +136,15 @@
     },
     {
       "key": "ardaspor",
-      "url": "https://ardaspor.live/",
-      "status_code": 200,
-      "state": "Sağlıklı",
-      "detail": "Kanal/Yayın erişimi aktif",
-      "cf_challenge": false
+      "url": "https://ardaspor47.top/",
+      "status_code": 403,
+      "state": "Korumada (Turnstile 403)",
+      "detail": "Cloudflare Challenge Devrede — İstemci doğrudan bağlanamaz",
+      "cf_challenge": true
     },
     {
       "key": "mahsunsports",
-      "url": "https://mahsunsports64.xyz/",
+      "url": "https://mahsunsports66.xyz/",
       "status_code": 200,
       "state": "Sağlıklı",
       "detail": "Kanal/Yayın erişimi aktif",
@@ -224,7 +224,7 @@
     },
     {
       "key": "atomspor",
-      "url": "https://www.atomsportv522.top/",
+      "url": "https://www.atomsportv523.top/",
       "status_code": 200,
       "state": "Sağlıklı",
       "detail": "Kanal/Yayın erişimi aktif",
@@ -240,7 +240,7 @@
     },
     {
       "key": "trgoals",
-      "url": "https://www.trgoals186.top/",
+      "url": "https://www.trgoals188.top/",
       "status_code": 403,
       "state": "Korumada (Turnstile 403)",
       "detail": "Cloudflare Challenge Devrede — İstemci doğrudan bağlanamaz",

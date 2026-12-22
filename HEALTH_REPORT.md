@@ -1,6 +1,6 @@
 # 🛡️ MegaWio Saatlik Sağlık & Bütünlük Raporu
 
-**Son Güncelleme:** `22.12.2026 11:17:33 (TSİ)`  
+**Son Güncelleme:** `22.12.2026 19:04:49 (TSİ)`  
 **Genel Sağlık Durumu:** ![Durum: Düzeltme Gerekli](https://img.shields.io/badge/Durum-D%C3%BCzeltme_Gerekli-red)  
 **Toplam Eklenti:** `277` | **Sağlıklı:** `267` | **Uyuşmazlık:** `10`
 
@@ -31,9 +31,9 @@
 | **ntvs** | `https://www.ntvs.cx/matches/raptor/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **daddylive** | `https://dlstreams.pk/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **streameast** | `https://v2.gostreameast.is/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
-| **papazsports** | `https://www.papazsports1038.pro/` | 🔴 Korumada (Turnstile 403) | Cloudflare Challenge Devrede — İstemci doğrudan bağlanamaz |
-| **ardaspor** | `https://ardaspor.live/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
-| **mahsunsports** | `https://mahsunsports64.xyz/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
+| **papazsports** | `https://www.papazsports1039.pro/` | 🔴 Korumada (Turnstile 403) | Cloudflare Challenge Devrede — İstemci doğrudan bağlanamaz |
+| **ardaspor** | `https://ardaspor47.top/` | 🔴 Korumada (Turnstile 403) | Cloudflare Challenge Devrede — İstemci doğrudan bağlanamaz |
+| **mahsunsports** | `https://mahsunsports66.xyz/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **crex** | `https://crex.com/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **inattv** | `https://inattvgiris.co/canli/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **taraftarium24** | `https://taraftarium1095.xyz/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
@@ -43,9 +43,9 @@
 | **intersportv** | `https://intersportv3.live/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **beyazelma** | `https://beyazelma78.com/` | 🟡 Ulaşılamıyor | DNS / Bağlantı zaman aşımı |
 | **kralsportshd** | `https://kralsportshd.com/giris2/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
-| **atomspor** | `https://www.atomsportv522.top/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
+| **atomspor** | `https://www.atomsportv523.top/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **jestyayin** | `https://www.jestyayin985.com/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
-| **trgoals** | `https://www.trgoals186.top/` | 🔴 Korumada (Turnstile 403) | Cloudflare Challenge Devrede — İstemci doğrudan bağlanamaz |
+| **trgoals** | `https://www.trgoals188.top/` | 🔴 Korumada (Turnstile 403) | Cloudflare Challenge Devrede — İstemci doğrudan bağlanamaz |
 
 ---
 
@@ -60,6 +60,7 @@
 
 ## 🚨 Aktif Uyarılar & Çözüm Önerileri
 
-- **PAPAZSPORTS Cloudflare Korumasında:** `https://www.papazsports1038.pro/` adresinde Cloudflare Managed Challenge (Turnstile 403) aktif. İstemciler doğrudan kanal listesi çekemez. **Çözüm:** Kanal listesi `/domains.json` veya GitHub Raw önbellek yansısından beslenmeli.
-- **TRGOALS Cloudflare Korumasında:** `https://www.trgoals186.top/` adresinde Cloudflare Managed Challenge (Turnstile 403) aktif. İstemciler doğrudan kanal listesi çekemez. **Çözüm:** Kanal listesi `/domains.json` veya GitHub Raw önbellek yansısından beslenmeli.
+- **PAPAZSPORTS Cloudflare Korumasında:** `https://www.papazsports1039.pro/` adresinde Cloudflare Managed Challenge (Turnstile 403) aktif. İstemciler doğrudan kanal listesi çekemez. **Çözüm:** Kanal listesi `/domains.json` veya GitHub Raw önbellek yansısından beslenmeli.
+- **ARDASPOR Cloudflare Korumasında:** `https://ardaspor47.top/` adresinde Cloudflare Managed Challenge (Turnstile 403) aktif. İstemciler doğrudan kanal listesi çekemez. **Çözüm:** Kanal listesi `/domains.json` veya GitHub Raw önbellek yansısından beslenmeli.
+- **TRGOALS Cloudflare Korumasında:** `https://www.trgoals188.top/` adresinde Cloudflare Managed Challenge (Turnstile 403) aktif. İstemciler doğrudan kanal listesi çekemez. **Çözüm:** Kanal listesi `/domains.json` veya GitHub Raw önbellek yansısından beslenmeli.
 - **Paket Hash Uyuşmazlığı:** `10` eklentinin hash/boyutu plugins.json ile eşleşmedi. `auto_heal_all_repos.py --fix --push` çalıştırılarak düzeltildi.
