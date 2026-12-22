@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797892179,
+  "timestamp": 1797911176,
   "repos": [
     {
       "name": "WioSinema",
@@ -160,7 +160,7 @@
     },
     {
       "key": "inattv",
-      "url": "https://inattvgiris.co/",
+      "url": "https://inattvgiris.co/canli/",
       "status_code": 200,
       "state": "Sağlıklı",
       "detail": "Kanal/Yayın erişimi aktif",
