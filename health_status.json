@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797966289,
+  "timestamp": 1797985173,
   "repos": [
     {
       "name": "WioSinema",
@@ -70,10 +70,12 @@
     },
     {
       "name": "WioSpor",
-      "total": 29,
-      "healthy": 29,
-      "mismatches": 0,
-      "errors": [],
+      "total": 22,
+      "healthy": 21,
+      "mismatches": 1,
+      "errors": [
+        "0 WioSpor: Hash/Boyut farkı (Katalog: 751593B / Gerçek: 751593B)"
+      ],
       "icon_status": "Aktif (200)"
     },
     {
@@ -136,11 +138,11 @@
     },
     {
       "key": "ardaspor",
-      "url": "https://ardaspor47.top/",
-      "status_code": 403,
-      "state": "Korumada (Turnstile 403)",
-      "detail": "Cloudflare Challenge Devrede — İstemci doğrudan bağlanamaz",
-      "cf_challenge": true
+      "url": "https://ardaspor.live/",
+      "status_code": 200,
+      "state": "Sağlıklı",
+      "detail": "Kanal/Yayın erişimi aktif",
+      "cf_challenge": false
     },
     {
       "key": "mahsunsports",
