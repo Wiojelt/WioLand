@@ -1,6 +1,6 @@
 # 🛡️ MegaWio Saatlik Sağlık & Bütünlük Raporu
 
-**Son Güncelleme:** `24.12.2026 16:18:59 (TSİ)`  
+**Son Güncelleme:** `24.12.2026 21:55:29 (TSİ)`  
 **Genel Sağlık Durumu:** ![Durum: Düzeltme Gerekli](https://img.shields.io/badge/Durum-D%C3%BCzeltme_Gerekli-red)  
 **Toplam Eklenti:** `270` | **Sağlıklı:** `259` | **Uyuşmazlık:** `11`
 
@@ -33,11 +33,11 @@
 | **streameast** | `https://v2.gostreameast.is/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **papazsports** | `https://www.papazsports1039.pro/` | 🔴 Korumada (Turnstile 403) | Cloudflare Challenge Devrede — İstemci doğrudan bağlanamaz |
 | **ardaspor** | `https://ardaspor.live/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
-| **mahsunsports** | `https://mahsunsports66.xyz/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
+| **mahsunsports** | `https://mahsunsports.xyz/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **crex** | `https://crex.com/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **inattv** | `https://inattvgiris.co/canli/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **taraftarium24** | `https://taraftarium1095.xyz/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
-| **selcuksports** | `https://www.selcuksportshda84a2b6cef.xyz/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
+| **selcuksports** | `https://www.selcuksportshda741851b60.xyz/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **mackeyfi** | `https://www.mackeyfi605.sbs/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **zbahistv** | `https://zbahistv67.com/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **intersportv** | `https://intersportv3.live/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
