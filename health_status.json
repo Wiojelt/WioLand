@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798238583,
+  "timestamp": 1798253564,
   "repos": [
     {
       "name": "WioSinema",
@@ -187,9 +187,9 @@
     {
       "key": "mackeyfi",
       "url": "https://www.mackeyfi605.sbs/",
-      "status_code": 404,
-      "state": "Uyarı",
-      "detail": "Beklenmeyen yanıt (HTTP 404)",
+      "status_code": 200,
+      "state": "Sağlıklı",
+      "detail": "Kanal/Yayın erişimi aktif",
       "cf_challenge": false
     },
     {
