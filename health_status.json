@@ -1,97 +1,181 @@
 {
-  "timestamp": 1798317862,
+  "timestamp": 1798331523,
   "repos": [
     {
       "name": "WioSinema",
-      "total": 43,
-      "healthy": 43,
-      "mismatches": 0,
-      "errors": [],
-      "icon_status": "Aktif (200)"
+      "total": 0,
+      "healthy": 0,
+      "mismatches": 1,
+      "errors": [
+        "Katalog okunamadı"
+      ],
+      "icon_status": "Eksik"
     },
     {
       "name": "WioAnime",
-      "total": 10,
-      "healthy": 10,
-      "mismatches": 0,
-      "errors": [],
-      "icon_status": "Aktif (200)"
+      "total": 0,
+      "healthy": 0,
+      "mismatches": 1,
+      "errors": [
+        "Katalog okunamadı"
+      ],
+      "icon_status": "Eksik"
     },
     {
       "name": "ArcanaDrama",
-      "total": 33,
-      "healthy": 33,
-      "mismatches": 0,
-      "errors": [],
+      "total": 0,
+      "healthy": 0,
+      "mismatches": 1,
+      "errors": [
+        "Katalog okunamadı"
+      ],
       "icon_status": "Eksik"
     },
     {
       "name": "WioKids",
       "total": 11,
-      "healthy": 11,
-      "mismatches": 0,
-      "errors": [],
-      "icon_status": "Aktif (200)"
+      "healthy": 3,
+      "mismatches": 8,
+      "errors": [
+        "CizgiVeDizi: Paket indirilemedi (HTTP 503)",
+        "CizgiFilmIzleInfo: Paket indirilemedi (HTTP 503)",
+        "IzleOyna: Paket indirilemedi (HTTP 503)",
+        "CizgiFilmTv: Paket indirilemedi (HTTP 503)",
+        "CizgiDiziNet: Paket indirilemedi (HTTP 503)",
+        "MinikaCocuk: Paket indirilemedi (HTTP 503)",
+        "MinikaGO: Paket indirilemedi (HTTP 503)",
+        "TurkceCizgiFilmArsivi: Paket indirilemedi (HTTP 503)"
+      ],
+      "icon_status": "Hata (503)"
     },
     {
       "name": "WioCinema",
-      "total": 14,
-      "healthy": 4,
-      "mismatches": 10,
+      "total": 0,
+      "healthy": 0,
+      "mismatches": 1,
       "errors": [
-        "0 WioCinema: Hash/Boyut farkı (Katalog: 2502887B / Gerçek: 2506949B)",
-        "CineCat: Hash/Boyut farkı (Katalog: 824613B / Gerçek: 829817B)",
-        "CineSimkl: Hash/Boyut farkı (Katalog: 823999B / Gerçek: 829282B)",
-        "ClipBox: Hash/Boyut farkı (Katalog: 830858B / Gerçek: 835670B)",
-        "FlixNetwork: Hash/Boyut farkı (Katalog: 113019B / Gerçek: 117673B)",
-        "Mapple: Hash/Boyut farkı (Katalog: 135189B / Gerçek: 140476B)",
-        "RareFilmm: Hash/Boyut farkı (Katalog: 113835B / Gerçek: 118390B)",
-        "Velarium: Hash/Boyut farkı (Katalog: 141314B / Gerçek: 146431B)",
-        "LightFlix: Hash/Boyut farkı (Katalog: 141318B / Gerçek: 146398B)",
-        "7Reels: Hash/Boyut farkı (Katalog: 133311B / Gerçek: 138286B)"
+        "Katalog okunamadı"
       ],
       "icon_status": "Aktif (200)"
     },
     {
       "name": "WioAsya",
-      "total": 7,
-      "healthy": 7,
-      "mismatches": 0,
-      "errors": [],
-      "icon_status": "Aktif (200)"
+      "total": 0,
+      "healthy": 0,
+      "mismatches": 1,
+      "errors": [
+        "Katalog okunamadı"
+      ],
+      "icon_status": "Hata (503)"
     },
     {
       "name": "TurkSinema",
       "total": 118,
-      "healthy": 118,
-      "mismatches": 0,
-      "errors": [],
-      "icon_status": "Aktif (200)"
+      "healthy": 57,
+      "mismatches": 61,
+      "errors": [
+        "AltiYuzAltmisAltiFilmIzle: Paket indirilemedi (HTTP 503)",
+        "AniArsiv: Paket indirilemedi (HTTP 503)",
+        "AnizmProvider: Paket indirilemedi (HTTP 503)",
+        "ArcanaDrama: Paket indirilemedi (HTTP 503)",
+        "BelgeselX: Paket indirilemedi (HTTP 503)",
+        "BingeBang: Paket indirilemedi (HTTP 503)",
+        "Catcast: Paket indirilemedi (HTTP 503)",
+        "CineSimkl: Paket indirilemedi (HTTP 503)",
+        "CizgiDiziNet: Paket indirilemedi (HTTP 503)",
+        "CizgiSite: Paket indirilemedi (HTTP 503)",
+        "CizgiVeDizi: Paket indirilemedi (HTTP 503)",
+        "ClipBox: Paket indirilemedi (HTTP 503)",
+        "CNCVerseDisneyPlus: Paket indirilemedi (HTTP 503)",
+        "CNCVerseNetflix: Paket indirilemedi (HTTP 503)",
+        "CNCVersePrimeVideo: Paket indirilemedi (HTTP 503)",
+        "DDizi: Paket indirilemedi (HTTP 503)",
+        "DiziBox: Paket indirilemedi (HTTP 503)",
+        "DiziPalOriginal: Paket indirilemedi (HTTP 503)",
+        "DiziRella: Paket indirilemedi (HTTP 503)",
+        "DiziWatch: Paket indirilemedi (HTTP 503)",
+        "DramaDunyam: Paket indirilemedi (HTTP 503)",
+        "DramaFlix: Paket indirilemedi (HTTP 503)",
+        "FilmIzzle: Paket indirilemedi (HTTP 503)",
+        "FilmMakinesi: Paket indirilemedi (HTTP 503)",
+        "FlickReels: Paket indirilemedi (HTTP 503)",
+        "FlixNetwork: Paket indirilemedi (HTTP 503)",
+        "FreeDrama: Paket indirilemedi (HTTP 503)",
+        "FullHDFilm: Paket indirilemedi (HTTP 503)",
+        "FullHDFilmizlesene: Paket indirilemedi (HTTP 503)",
+        "GreatDrama: Paket indirilemedi (HTTP 503)",
+        "HDFilmIzleVip: Paket indirilemedi (HTTP 503)",
+        "IzleOyna: Paket indirilemedi (HTTP 503)",
+        "JetFilmizle: Paket indirilemedi (HTTP 503)",
+        "KultFilmler: Paket indirilemedi (HTTP 503)",
+        "LiderFilmIzle: Paket indirilemedi (HTTP 503)",
+        "Mapple: Paket indirilemedi (HTTP 503)",
+        "McDrama: Paket indirilemedi (HTTP 503)",
+        "MicroDrama: Paket indirilemedi (HTTP 503)",
+        "MinikaCocuk: Paket indirilemedi (HTTP 503)",
+        "MinikaGO: Paket indirilemedi (HTTP 503)",
+        "MinuteDrama: Paket indirilemedi (HTTP 503)",
+        "MoreShort: Paket indirilemedi (HTTP 503)",
+        "MtDrama: Paket indirilemedi (HTTP 503)",
+        "MuseDrama: Paket indirilemedi (HTTP 503)",
+        "MyDrama: Paket indirilemedi (HTTP 503)",
+        "NetTV: Paket indirilemedi (HTTP 503)",
+        "OiDrama: Paket indirilemedi (HTTP 503)",
+        "OnePaceTR: Paket indirilemedi (HTTP 503)",
+        "PowerSinema: Paket indirilemedi (HTTP 503)",
+        "SelcukFlix: Paket indirilemedi (HTTP 503)",
+        "SetFilmIzle: Paket indirilemedi (HTTP 503)",
+        "SezonlukDizi: Paket indirilemedi (HTTP 503)",
+        "ShotShort: Paket indirilemedi (HTTP 503)",
+        "SinemaGG: Paket indirilemedi (HTTP 503)",
+        "SportsReplay: Paket indirilemedi (HTTP 503)",
+        "TrDiziIzle: Paket indirilemedi (HTTP 503)",
+        "TRSesliKitap: Paket indirilemedi (HTTP 503)",
+        "Watch2Movies: Paket indirilemedi (HTTP 503)",
+        "Wfilmizle: Paket indirilemedi (HTTP 503)",
+        "WioCinema: Paket indirilemedi (HTTP 503)",
+        "WioShort: Paket indirilemedi (HTTP 503)"
+      ],
+      "icon_status": "Eksik"
     },
     {
       "name": "WioSpor",
       "total": 22,
-      "healthy": 21,
-      "mismatches": 1,
+      "healthy": 15,
+      "mismatches": 7,
       "errors": [
-        "0 WioSpor: Hash/Boyut farkı (Katalog: 751593B / Gerçek: 751593B)"
+        "0 WioSpor: Paket indirilemedi (HTTP 503)",
+        "2 WioCanliTV: Paket indirilemedi (HTTP 503)",
+        "BasketballVideo: Paket indirilemedi (HTTP 503)",
+        "AslanTV: Paket indirilemedi (HTTP 503)",
+        "KoalaTV: Paket indirilemedi (HTTP 503)",
+        "NewTVLive: Paket indirilemedi (HTTP 503)",
+        "çiftd2m: Paket indirilemedi (HTTP 503)"
       ],
       "icon_status": "Aktif (200)"
     },
     {
       "name": "test",
       "total": 4,
-      "healthy": 4,
-      "mismatches": 0,
-      "errors": [],
-      "icon_status": "Aktif (200)"
+      "healthy": 2,
+      "mismatches": 2,
+      "errors": [
+        "TR Sesli Kitap: Paket indirilemedi (HTTP 503)",
+        "Matchora Live: Paket indirilemedi (HTTP 503)"
+      ],
+      "icon_status": "Eksik"
     },
     {
       "name": "WioKitap",
       "total": 8,
-      "healthy": 8,
-      "mismatches": 0,
-      "errors": [],
+      "healthy": 4,
+      "mismatches": 4,
+      "errors": [
+        "E-KİTAPLAR: Paket indirilemedi (HTTP 503)",
+        "WebNovelOku: Paket indirilemedi (HTTP 503)",
+        "Penguin Squad: Paket indirilemedi (HTTP 503)",
+        "Ragnar Scans: Paket indirilemedi (HTTP 503)"
+      ],
       "icon_status": "Aktif (200)"
     }
   ],

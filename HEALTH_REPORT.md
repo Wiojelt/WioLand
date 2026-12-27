@@ -1,8 +1,8 @@
 # 🛡️ MegaWio Saatlik Sağlık & Bütünlük Raporu
 
-**Son Güncelleme:** `26.12.2026 20:44:22 (TSİ)`  
+**Son Güncelleme:** `27.12.2026 00:32:03 (TSİ)`  
 **Genel Sağlık Durumu:** ![Durum: Düzeltme Gerekli](https://img.shields.io/badge/Durum-D%C3%BCzeltme_Gerekli-red)  
-**Toplam Eklenti:** `270` | **Sağlıklı:** `259` | **Uyuşmazlık:** `11`
+**Toplam Eklenti:** `163` | **Sağlıklı:** `81` | **Uyuşmazlık:** `87`
 
 ---
 
@@ -10,16 +10,16 @@
 
 | Depo Adı | Eklenti Sayısı | İndirme Sağlığı | Logo / Icon | Durum |
 | :--- | :---: | :---: | :---: | :---: |
-| **WioSinema** | 43 | %100 (43/43) | ✅ Aktif (200) | 🟢 %100 Sağlıklı |
-| **WioAnime** | 10 | %100 (10/10) | ✅ Aktif (200) | 🟢 %100 Sağlıklı |
-| **ArcanaDrama** | 33 | %100 (33/33) | ⚠️ Eksik | 🟢 %100 Sağlıklı |
-| **WioKids** | 11 | %100 (11/11) | ✅ Aktif (200) | 🟢 %100 Sağlıklı |
-| **WioCinema** | 14 | %29 (4/14) | ✅ Aktif (200) | 🔴 10 Hata |
-| **WioAsya** | 7 | %100 (7/7) | ✅ Aktif (200) | 🟢 %100 Sağlıklı |
-| **TurkSinema** | 118 | %100 (118/118) | ✅ Aktif (200) | 🟢 %100 Sağlıklı |
-| **WioSpor** | 22 | %95 (21/22) | ✅ Aktif (200) | 🔴 1 Hata |
-| **test** | 4 | %100 (4/4) | ✅ Aktif (200) | 🟢 %100 Sağlıklı |
-| **WioKitap** | 8 | %100 (8/8) | ✅ Aktif (200) | 🟢 %100 Sağlıklı |
+| **WioSinema** | 0 | %100 (0/0) | ⚠️ Eksik | 🔴 1 Hata |
+| **WioAnime** | 0 | %100 (0/0) | ⚠️ Eksik | 🔴 1 Hata |
+| **ArcanaDrama** | 0 | %100 (0/0) | ⚠️ Eksik | 🔴 1 Hata |
+| **WioKids** | 11 | %27 (3/11) | ⚠️ Hata (503) | 🔴 8 Hata |
+| **WioCinema** | 0 | %100 (0/0) | ✅ Aktif (200) | 🔴 1 Hata |
+| **WioAsya** | 0 | %100 (0/0) | ⚠️ Hata (503) | 🔴 1 Hata |
+| **TurkSinema** | 118 | %48 (57/118) | ⚠️ Eksik | 🔴 61 Hata |
+| **WioSpor** | 22 | %68 (15/22) | ✅ Aktif (200) | 🔴 7 Hata |
+| **test** | 4 | %50 (2/4) | ⚠️ Eksik | 🔴 2 Hata |
+| **WioKitap** | 8 | %50 (4/8) | ✅ Aktif (200) | 🔴 4 Hata |
 
 ---
 
@@ -62,4 +62,4 @@
 
 - **PAPAZSPORTS Cloudflare Korumasında:** `https://www.papazsports1039.pro/` adresinde Cloudflare Managed Challenge (Turnstile 403) aktif. İstemciler doğrudan kanal listesi çekemez. **Çözüm:** Kanal listesi `/domains.json` veya GitHub Raw önbellek yansısından beslenmeli.
 - **TRGOALS Cloudflare Korumasında:** `https://www.trgoals188.top/` adresinde Cloudflare Managed Challenge (Turnstile 403) aktif. İstemciler doğrudan kanal listesi çekemez. **Çözüm:** Kanal listesi `/domains.json` veya GitHub Raw önbellek yansısından beslenmeli.
-- **Paket Hash Uyuşmazlığı:** `11` eklentinin hash/boyutu plugins.json ile eşleşmedi. `auto_heal_all_repos.py --fix --push` çalıştırılarak düzeltildi.
+- **Paket Hash Uyuşmazlığı:** `87` eklentinin hash/boyutu plugins.json ile eşleşmedi. `auto_heal_all_repos.py --fix --push` çalıştırılarak düzeltildi.
