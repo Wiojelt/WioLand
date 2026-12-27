@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798381608,
+  "timestamp": 1798400041,
   "repos": [
     {
       "name": "WioSinema",
@@ -36,14 +36,13 @@
     {
       "name": "WioCinema",
       "total": 14,
-      "healthy": 4,
-      "mismatches": 10,
+      "healthy": 5,
+      "mismatches": 9,
       "errors": [
         "0 WioCinema: Hash/Boyut farkı (Katalog: 2502887B / Gerçek: 2506949B)",
         "CineCat: Hash/Boyut farkı (Katalog: 824613B / Gerçek: 829817B)",
         "CineSimkl: Hash/Boyut farkı (Katalog: 823999B / Gerçek: 829282B)",
         "ClipBox: Hash/Boyut farkı (Katalog: 830858B / Gerçek: 835670B)",
-        "FlixNetwork: Hash/Boyut farkı (Katalog: 113019B / Gerçek: 117673B)",
         "Mapple: Hash/Boyut farkı (Katalog: 135189B / Gerçek: 140476B)",
         "RareFilmm: Hash/Boyut farkı (Katalog: 113835B / Gerçek: 118390B)",
         "Velarium: Hash/Boyut farkı (Katalog: 141314B / Gerçek: 146431B)",
@@ -130,7 +129,7 @@
     },
     {
       "key": "papazsports",
-      "url": "https://www.papazsports1039.pro/",
+      "url": "https://www.papazsports1040.pro/",
       "status_code": 403,
       "state": "Korumada (Turnstile 403)",
       "detail": "Cloudflare Challenge Devrede — İstemci doğrudan bağlanamaz",
@@ -146,7 +145,7 @@
     },
     {
       "key": "mahsunsports",
-      "url": "https://mahsunsports.xyz/canli/",
+      "url": "https://mahsunsports67.xyz/",
       "status_code": 200,
       "state": "Sağlıklı",
       "detail": "Kanal/Yayın erişimi aktif",
