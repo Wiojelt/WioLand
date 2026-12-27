@@ -3,22 +3,22 @@
     "name": "MegaWio",
     "internalName": "MegaWio",
     "pluginClassName": "wioland.WioLandPlugin",
-    "version": 4,
-    "url": "https://raw.githubusercontent.com/Wiojelt/WioLand/main/MegaWio.cs3?v=a4030babdc5e",
+    "version": 5,
+    "url": "https://raw.githubusercontent.com/Wiojelt/WioLand/main/MegaWio.cs3?v=62044f861659",
     "iconUrl": "https://raw.githubusercontent.com/Wiojelt/WioLand/main/assets/logo-20261004.png?rev=2",
     "authors": [
       "Wiojelt"
     ],
-    "description": "WioSinema, WioSpor, WioCinema, WioKids, WioAnime, WioAsya, ArcanaDrama, PltStream ve CloudStream Live Hub depolarını ekler.",
+    "description": "WioSinema, WioSpor, WioCinema, WioKids, WioAnime, WioAsya, WioDrama, ArcanaDrama ve CloudStream Live Hub depolarını ekler.",
     "status": 3,
     "language": "tr",
     "tvTypes": [
       "Others"
     ],
     "apiVersion": 1,
-    "fileSize": 15200,
-    "fileHash": "sha256-a4030babdc5ea66f681a0a8c8c33266a1900dc3d14b5bf39c08bfa9963d26e50",
+    "fileSize": 15158,
+    "fileHash": "sha256-62044f861659ce2099d4ab6e2be0e42a8236892319db9c991200238e2afb77be",
     "repositoryUrl": "https://github.com/Wiojelt/WioLand",
-    "hash": "a4030babdc5ea66f681a0a8c8c33266a1900dc3d14b5bf39c08bfa9963d26e50"
+    "hash": "62044f861659ce2099d4ab6e2be0e42a8236892319db9c991200238e2afb77be"
   }
 ]
