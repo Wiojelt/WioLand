@@ -4,7 +4,7 @@
     "name": "⚡ Wiochord Lossless ⚡",
     "type": "wiochord-lossless",
     "url": "https://stream.pencarimovie.com/66ff097863dedb7ccd8401d5ffe616f3/music",
-    "speed": "⚡ Otomatik Failover (Pencari + KHInsider + Wikimedia + Archive + Audius + HearThis)",
+    "speed": "⚡ Otomatik Failover (Pencari + KHInsider + Musopen 24-bit + Wikimedia + Archive + Audius + HearThis)",
     "latency": "~600ms"
   },
   {
@@ -22,6 +22,14 @@
     "url": "https://khinsider.squid.wtf",
     "speed": "🎮 Oyun & Anime Soundtrack Kayıpsız FLAC",
     "latency": "~700ms"
+  },
+  {
+    "id": "musopen-flac",
+    "name": "Musopen 24-bit FLAC",
+    "type": "musopen",
+    "url": "https://archive.org/metadata/musopen-dvd-in-lossless-flac-format",
+    "speed": "🎻 24-bit Stüdyo Master Klasik FLAC (Kamu Malı)",
+    "latency": "~550ms"
   },
   {
     "id": "wikimedia-flac",

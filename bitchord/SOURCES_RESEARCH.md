@@ -36,3 +36,14 @@ Primary-source audit of `fmhy.net/audio`, `monochrome-music/monochrome`, `mornye
 | **Relisten.net & Phish.in** | [`api.relisten.net`](https://api.relisten.net/api/v3/search?q=grateful+dead), [`phish.in/api/v2`](https://phish.in/api/v2/tracks?per_page=2) | Public live-concert archive APIs over Internet Archive | Verified HTTP 200 & HTTP 206 (covered via `archive-flac`). |
 | **khi-explorer ELF binary** | `khi-explorer-linux-amd64` (sha256 `aa0e43af...`, 3.49 MB) inspected via REA `open_binary` + `inspect_go_binary` | Native x86_64 ELF client targeting `downloads.khinsider.com` | Verified artifact; JSON backend `khinsider.squid.wtf` integrated directly. |
 
+## 4. Extended Audit: 17 GitHub Repos, Squid Endpoints & New BitChord Addons (2026-12-31)
+
+| Target / Group | Finding | Decision |
+| --- | --- | --- |
+| **Musopen 24-bit FLAC** (discovered via `grayguava/addon`) | `archive.org/metadata/musopen-dvd-in-lossless-flac-format` — 71 public-domain 24-bit FLAC recordings; verified HTTP 206, 159.1 MB, `fLaC` magic bytes, zero auth | **Integrated in v1.8.0 (`musopen-flac`)** |
+| **`khinsider.squid.wtf`** | Public JSON OST archive (`/api/search`, `/api/album`, `/api/resolve`) | Already integrated (`khinsider-flac`) |
+| **`saavn.squid.wtf` & `ncm.squid.wtf`** | Vite SPA frontends (`saavn-dl`, `NetEaseDL`); BitChord already ships native `JioSaavnSource.kt`; NetEase VIP/DRM downloader excluded | Excluded |
+| **Commercial rippers / DRM / P2P** (`Antra`, `Flacora`, `very-good-downloader`, `FLACidal`, `flacidal-mobile`, `YouFLAC`, `tidekeeper`, `Qrip`, `Anattana-Labs/qobuz-api`, `monochrome`) | Commercial Tidal/Qobuz/Deezer/Apple rippers, Soulseek P2P, or Turnstile-gated (`HTTP 401`) proxies | Excluded (policy / access-control boundary) |
+| **Client players** (`wora`, `Echo-Music`, `YouPlay`, `YumaPlayer`, `groovix`, `exhale`, `Lirava`) | Local / YouTube Music / hybrid client apps; do not host public unauthenticated FLAC APIs | Reference only |
+| **New BitChord Addons** (`grayguava/addon`, `nyxcatalyst/independent-bitchord-addon.`, `emperorgosu21-coder/archive-lossless`, `abdoprogrammer2011/bitchord-quran-addon`) | Open-audio addons confirm **Internet Archive**, **Musopen**, and **Wikimedia Commons** as the reliable credential-free FLAC pillars | Musopen 24-bit integrated |
+

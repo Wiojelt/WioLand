@@ -1,6 +1,6 @@
 (function () {
 'use strict';
-var config = {"id":"wiochord-lossless","name":"⚡ Wiochord Lossless ⚡","type":"wiochord-lossless","url":"https://stream.pencarimovie.com/66ff097863dedb7ccd8401d5ffe616f3/music","speed":"⚡ Otomatik Failover (Pencari + KHInsider + Wikimedia + Archive + Audius + HearThis)","latency":"~600ms"};
+var config = {"id":"wiochord-lossless","name":"⚡ Wiochord Lossless ⚡","type":"wiochord-lossless","url":"https://stream.pencarimovie.com/66ff097863dedb7ccd8401d5ffe616f3/music","speed":"⚡ Otomatik Failover (Pencari + KHInsider + Musopen 24-bit + Wikimedia + Archive + Audius + HearThis)","latency":"~600ms"};
 function setting(context, key, fallback) {
   var value = context && context.settings && context.settings[key];
   if (value && typeof value === 'object') value = value.value;
@@ -21,6 +21,8 @@ var KHI_BASE = 'https://khinsider.squid.wtf';
 var AUDIUS_BASE = 'https://api.audius.co/v1';
 var RADIOBROWSER_BASE = 'https://de1.api.radio-browser.info/json/stations/search';
 var HEARTHIS_BASE = 'https://api-v2.hearthis.at';
+var MUSOPEN_ITEM = 'musopen-dvd-in-lossless-flac-format';
+var musopenCache = null;
 
 async function json(url, headers, timeoutMs) {
   var h = { 'Accept': 'application/json', 'User-Agent': UA };
@@ -177,6 +179,49 @@ async function fetchKhinsider(text, limit) {
   return [];
 }
 
+async function fetchMusopen(text, limit) {
+  try {
+    var searchLimit = Math.max(1, Math.min(20, limit || 10));
+    if (!musopenCache) {
+      var mRes = await json('https://archive.org/metadata/' + MUSOPEN_ITEM, null, 8000);
+      var files = (mRes && mRes.files) || [];
+      musopenCache = files.filter(function (f) {
+        return f && f.name && /\.flac$/i.test(f.name);
+      });
+    }
+    var terms = String(text || '').toLowerCase().split(/\s+/).filter(Boolean);
+    if (!terms.length) return [];
+    var matched = musopenCache.filter(function (f) {
+      var hay = String(f.name + ' ' + (f.title || '') + ' ' + (f.creator || '')).toLowerCase();
+      return terms.every(function (w) { return hay.indexOf(w) >= 0; });
+    });
+    if (matched.length === 0) {
+      matched = musopenCache.filter(function (f) {
+        var hay = String(f.name + ' ' + (f.title || '') + ' ' + (f.creator || '')).toLowerCase();
+        return terms.some(function (w) { return w.length > 2 && hay.indexOf(w) >= 0; });
+      });
+    }
+    return matched.slice(0, searchLimit).map(function (f) {
+      var parts = String(f.name).split('/');
+      var fileBase = parts[parts.length - 1].replace(/\.flac$/i, '');
+      var folder = parts.length > 1 ? parts[0] : 'Musopen Symphony';
+      var artist = f.creator || (folder.indexOf(' - ') > 0 ? folder.split(' - ')[0].trim() : 'Musopen Symphony');
+      var dur = Math.max(0, Math.round(parseFloat(f.length) || 0));
+      return {
+        id: 'mus_' + encodeURIComponent(String(f.name)),
+        title: String(f.title || fileBase),
+        artist: String(artist),
+        album: String(folder),
+        albumCover: 'https://archive.org/services/img/' + MUSOPEN_ITEM,
+        duration: dur,
+        audioQuality: 'LOSSLESS',
+        format: 'flac'
+      };
+    });
+  } catch (_) {}
+  return [];
+}
+
 async function fetchWikimedia(text, limit) {
   try {
     var searchLimit = Math.max(1, Math.min(15, limit || 10));
@@ -300,6 +345,12 @@ async function searchTracks(text, limit, context) {
         return { tracks: kTracks, total: kTracks.length };
       }
 
+      // 2b. Musopen 24-bit Studio Master FLAC
+      var musTracks = await fetchMusopen(text, searchLimit);
+      if (musTracks && musTracks.length > 0) {
+        return { tracks: musTracks, total: musTracks.length };
+      }
+
       // 3. Tertiary: Wikimedia Commons FLAC
       var wTracks = await fetchWikimedia(text, searchLimit);
       if (wTracks && wTracks.length > 0) {
@@ -325,6 +376,9 @@ async function searchTracks(text, limit, context) {
     } else if (config.type === 'khinsider') {
       var kTracks = await fetchKhinsider(text, searchLimit);
       return { tracks: kTracks, total: kTracks.length };
+    } else if (config.type === 'musopen') {
+      var musTracks = await fetchMusopen(text, searchLimit);
+      return { tracks: musTracks, total: musTracks.length };
     } else if (config.type === 'wikimedia') {
       var wTracks = await fetchWikimedia(text, searchLimit);
       return { tracks: wTracks, total: wTracks.length };
@@ -466,6 +520,21 @@ async function getTrackStreamUrl(id, quality, context) {
     }
     if (rawId.indexOf('khi_') === 0) {
       return await resolveKhinsiderStream(rawId.replace(/^khi_/, ''), id);
+    }
+    if (rawId.indexOf('mus_') === 0) {
+      var musFile = rawId.replace(/^mus_/, '');
+      var encodedPath = musFile.split('/').map(encodeURIComponent).join('/');
+      return {
+        streamUrl: 'https://archive.org/download/' + MUSOPEN_ITEM + '/' + encodedPath,
+        track: {
+          id: String(id),
+          audioQuality: 'LOSSLESS',
+          mimeType: 'audio/flac',
+          bitDepth: 24,
+          sampleRate: 48000,
+          audioModes: ['STEREO']
+        }
+      };
     }
     if (rawId.indexOf('wm_') === 0) {
       return await resolveWikimediaStream(rawId.replace(/^wm_/, ''), id);
