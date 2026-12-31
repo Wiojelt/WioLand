@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798739312,
+  "timestamp": 1798759428,
   "repos": [
     {
       "name": "WioSinema",
@@ -19,8 +19,8 @@
     },
     {
       "name": "ArcanaDrama",
-      "total": 33,
-      "healthy": 33,
+      "total": 17,
+      "healthy": 17,
       "mismatches": 0,
       "errors": [],
       "icon_status": "Eksik"
@@ -185,7 +185,7 @@
     },
     {
       "key": "mackeyfi",
-      "url": "https://www.canlimaclar615.sbs/",
+      "url": "https://www.mackeyfi605.sbs/",
       "status_code": 200,
       "state": "Sağlıklı",
       "detail": "Kanal/Yayın erişimi aktif",
