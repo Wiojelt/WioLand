@@ -1,6 +1,6 @@
 # 🛡️ MegaWio Saatlik Sağlık & Bütünlük Raporu
 
-**Son Güncelleme:** `01.01.2027 15:43:27 (TSİ)`  
+**Son Güncelleme:** `01.01.2027 22:04:36 (TSİ)`  
 **Genel Sağlık Durumu:** ![Durum: Düzeltme Gerekli](https://img.shields.io/badge/Durum-D%C3%BCzeltme_Gerekli-red)  
 **Toplam Eklenti:** `256` | **Sağlıklı:** `246` | **Uyuşmazlık:** `10`
 
@@ -33,7 +33,7 @@
 | **streameast** | `https://v2.gostreameast.is/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **papazsports** | `https://www.papazsports1040.pro/` | 🔴 Korumada (Turnstile 403) | Cloudflare Challenge Devrede — İstemci doğrudan bağlanamaz |
 | **ardaspor** | `https://ardaspor.live/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
-| **mahsunsports** | `https://mahsunsports67.xyz/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
+| **mahsunsports** | `https://mahsunsports.xyz/canli/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **crex** | `https://crex.com/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **inattv** | `https://inattvgiris.co/canli/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **taraftarium24** | `https://taraftarium1095.xyz/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
