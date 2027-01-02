@@ -1,6 +1,6 @@
 # 🛡️ MegaWio Saatlik Sağlık & Bütünlük Raporu
 
-**Son Güncelleme:** `01.01.2027 22:04:36 (TSİ)`  
+**Son Güncelleme:** `02.01.2027 03:16:08 (TSİ)`  
 **Genel Sağlık Durumu:** ![Durum: Düzeltme Gerekli](https://img.shields.io/badge/Durum-D%C3%BCzeltme_Gerekli-red)  
 **Toplam Eklenti:** `256` | **Sağlıklı:** `246` | **Uyuşmazlık:** `10`
 
@@ -43,7 +43,7 @@
 | **intersportv** | `https://intersportv3.live/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **beyazelma** | `https://beyazelma78.com/` | 🟡 Ulaşılamıyor | DNS / Bağlantı zaman aşımı |
 | **kralsportshd** | `https://kralsportshd.com/giris2/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
-| **atomspor** | `https://www.atomsportv523.top/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
+| **atomspor** | `https://atomsportv524.top/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **jestyayin** | `https://www.jestyayin985.com/` | 🟢 Sağlıklı | Kanal/Yayın erişimi aktif |
 | **trgoals** | `https://www.trgoals188.top/` | 🔴 Korumada (Turnstile 403) | Cloudflare Challenge Devrede — İstemci doğrudan bağlanamaz |
 
